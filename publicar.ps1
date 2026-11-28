@@ -71,7 +71,7 @@ foreach ($rel in @("ucrt64\bin\git-credential-manager.exe", "mingw64\bin\git-cre
     # zera a lista herdada (o Git for Windows traz "helper-selector") e usa so o GCM
     & $git config --local --unset-all credential.helper 2>$null
     & $git config --local --add credential.helper '""'
-    & $git config --local --add credential.helper ("'" + $gcm.Replace("\", "/") + "'")
+    & $git config --local --add credential.helper ("!'" + $gcm.Replace("\", "/") + "'")
     break
   }
 }
