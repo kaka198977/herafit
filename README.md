@@ -279,7 +279,7 @@ Abrir o app com `?demo=1` liga uma vitrine:
 
 - **nada é salvo** — as escritas no armazenamento do app são ignoradas, então o dado de quem abriu nunca muda e recarregar volta ao início;
 - a tela já abre com **dados de exemplo** (treinos, dieta, liga, esportes, peso);
-- a **IA avançada fica indisponível** no modo demo "cru" (`index.html?demo=1`): ela exige a chave de quem apresenta. Para a plateia usar a IA, sirva o [`plateia.html`](plateia.html), que já vem com a chave da organização embutida;
+- a **IA avançada fica indisponível** no modo demo "cru" (`index.html?demo=1`): ela exige a chave de quem apresenta. Para a plateia usar a IA, sirva o [`plateia.html`](plateia.html), que abre no modo demonstração e aceita a chave de [`js/ai-publica.js`](js/ai-publica.js) (vazia por padrão — cada um cola a sua no navegador);
 - aparece um selo *Modo demonstração* no canto e o perfil vira "Visitante".
 
 Tudo isso vive em [`js/demo.js`](js/demo.js).
@@ -319,14 +319,14 @@ Detalhes que fazem o Pages funcionar aqui:
 - [`404.html`](404.html) devolve o visitante para a raiz do site em qualquer link errado;
 - [`.gitignore`](.gitignore) deixa o PDF e os `.zip` fora do repositório (o site publicado não precisa deles).
 
-> ⚠️ Repositório público = **`js/ai-publica.js` público**. É o mesmo trade-off já documentado abaixo (chave de teste, com limite, revogada depois da defesa). A versão do `index.html` não leva chave nenhuma.
+> ⚠️ Repositório público = **tudo o que está em `js/ai-publica.js` fica público**. Por isso o arquivo sobe **com `key: ""`**: o GitHub tem *push protection* e recusa o envio de chaves reais (a chave que estava ali é uma credencial do Google ligada a conta de serviço — publicá-la daria acesso aos recursos da conta). Para a IA avançada funcionar no site publicado, cole a chave no próprio navegador (*Coach IA → IA avançada*): ela fica só no `localStorage` daquele aparelho.
 
 ### Duas versões: admin e plateia
 
 | Arquivo | Quem usa | O que muda |
 | --- | --- | --- |
 | [`index.html`](index.html) | **vocês (admin)** | versão completa: cria treinos, edita perfil, exporta backup, configura a **sua** chave de IA em *Coach IA → IA avançada* |
-| [`plateia.html`](plateia.html) | **a plateia (QR)** | abre no modo demonstração, sem salvar nada, e com a **IA já ligada por uma chave fornecida em [`js/ai-publica.js`](js/ai-publica.js)** — a pessoa usa, mas não vê nem troca a credencial |
+| [`plateia.html`](plateia.html) | **a plateia (QR)** | abre no modo demonstração, sem salvar nada, com **Coach IA no modo local** (18 intenções, offline); a IA avançada pode receber uma chave de [`js/ai-publica.js`](js/ai-publica.js), quando você quiser |
 
 O `plateia.html` é gerado a partir do `index.html` para não divergirem. Depois de mexer no shell, rode:
 
@@ -336,19 +336,22 @@ O `plateia.html` é gerado a partir do `index.html` para não divergirem. Depois
 
 #### Chave da versão da plateia
 
-A chave já está preenchida em [`js/ai-publica.js`](js/ai-publica.js) — nada a fazer. O formato do arquivo é:
+O arquivo [`js/ai-publica.js`](js/ai-publica.js) sobe **vazio** (`key: ""`) — de propósito: o repositório é público e o GitHub bloqueia o push de chaves reais. O formato é:
 
 ```js
 window.HERAFIT_AI = {
   provider: "gemini",
   model: "gemini-3-flash-preview",
-  key: "AQ....",
+  key: "",
 };
 ```
 
-Para trocar de chave (por exemplo, uma nova depois de revogar a atual), edite só esse arquivo e rode `.\empacotar.cmd` de novo. Para **desligar** a IA da plateia, deixe `key: ""`: o `plateia.html` mostra *"IA ainda não configurada"* e continua funcionando no modo local.
+Sem chave, o `plateia.html` funciona no **modo local** e mostra o cartão *"Conecte uma IA avançada"*, onde a pessoa cola a chave (fica só no `localStorage` daquele navegador). Se você quiser a IA avançada já ligada para todo mundo, há duas saídas:
 
-> ⚠️ **Este arquivo é público.** Quem abrir o site consegue ler a chave — é o preço de não ter backend. Use uma chave de teste com limite de uso, acompanhe o consumo no painel do provedor e **revogue depois da apresentação**. Ela é a única cópia no projeto: `index.html` (admin) não carrega esse arquivo, então a sua chave pessoal continua sendo só sua, digitada no navegador.
+- **Por aparelho:** cada um cola a chave uma vez (não fica em repositório nenhum);
+- **Embutida:** preencher `key` aqui e usar um deploy que não passe pelo GitHub (o `herafit-site.zip` no Netlify Drop, por exemplo). Aí a chave fica pública — use uma de teste, com limite de uso, e revogue depois da defesa. Para voltar ao estado seguro, deixe `key: ""` de novo.
+
+> ⚠️ **Chave com poder de conta de serviço nunca deve ir para um repositório público.** Foi o que o GitHub barrou: a chave anterior era uma credencial GCP ligada a uma conta de serviço. Se ela circulou, revogue-a no console do provedor.
 
 #### Levar para outro computador
 
