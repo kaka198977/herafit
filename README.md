@@ -286,6 +286,8 @@ Tudo isso vive em [`js/demo.js`](js/demo.js).
 
 ### Opção 4 — link público no GitHub Pages
 
+**Site publicado:** <https://kaka198977.github.io/herafit/> · **Plateia (QR):** <https://kaka198977.github.io/herafit/plateia.html> · **Apresentação:** <https://kaka198977.github.io/herafit/apresentacao.html>
+
 Se a plateia precisa entrar **sem estar na mesma rede** (ou você não vai estar com o seu PC no dia), publique o site no GitHub Pages. O HeraFit é 100% estático e usa rotas em `#` (hash), então roda em qualquer subpasta sem configuração: não existe `/index.html` absoluto em lugar nenhum, o service worker é registrado de forma relativa e o `manifest.webmanifest` usa `start_url`/`scope` relativos.
 
 Primeira vez (só precisa do Git instalado — `winget install --id Git.Git -e`):
