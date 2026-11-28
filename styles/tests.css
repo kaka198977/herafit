@@ -1,0 +1,212 @@
+/* ============================================================
+   HeraFit — página de testes automatizados
+   ============================================================ */
+
+.tests-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(201, 245, 56, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(56, 189, 248, 0.1), transparent 55%),
+    var(--bg);
+  padding: 0 clamp(16px, 4vw, 48px) 48px;
+}
+
+.tests-head {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 40px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tests-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.tests-back:hover {
+  color: var(--text);
+}
+
+.tests-head h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+.tests-head p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.tests-head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tests-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.tests-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r, 14px);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tests-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.tests-stat strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tests-stat.ok strong {
+  color: #7ee787;
+}
+
+.tests-stat.fail strong {
+  color: #ff7b72;
+}
+
+.tests-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.tests-suite {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r, 14px);
+  overflow: hidden;
+}
+
+.tests-suite-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tests-suite-head h2 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.tests-suite-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tests-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.tests-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.tests-item + .tests-item {
+  border-top: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.tests-badge {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.tests-item.pass .tests-badge {
+  background: rgba(126, 231, 135, 0.15);
+  color: #7ee787;
+}
+
+.tests-item.fail .tests-badge {
+  background: rgba(255, 123, 114, 0.16);
+  color: #ff7b72;
+}
+
+.tests-item.fail .tests-name {
+  color: #ffb4ae;
+}
+
+.tests-error {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 123, 114, 0.08);
+  border: 1px solid rgba(255, 123, 114, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #ffb4ae;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tests-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 640px) {
+  .tests-head {
+    padding-top: 24px;
+  }
+  .tests-head-actions {
+    width: 100%;
+  }
+  .tests-head-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.tests-badge svg{width:12px;height:12px;stroke-width:3.2}

@@ -1,0 +1,23 @@
+{
+  "name": "HeraFit — Treinos, Dietas, Esportes e Liga",
+  "short_name": "HeraFit",
+  "description": "Aplicativo de treinos, dietas, esportes, quadras e competições com dados no próprio dispositivo.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080c11",
+  "theme_color": "#080c11",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Treinos", "short_name": "Treinos", "url": "./index.html#/treinos", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Dietas", "short_name": "Dietas", "url": "./index.html#/dietas", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Liga Hera", "short_name": "Liga", "url": "./index.html#/competicoes", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

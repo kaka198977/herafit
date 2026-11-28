@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Testes automatizados · HeraFit</title>
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/tests.css" />
+</head>
+
+<body class="tests-body">
+  <header class="tests-head">
+    <div class="tests-head-main">
+      <a class="tests-back" href="index.html#/dashboard">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Voltar ao app
+      </a>
+      <h1>Testes automatizados</h1>
+      <p>Suíte de regressão do núcleo do HeraFit (Store): cálculos, persistência, treinos, dieta, ligas, esportes, exportação e Coach IA.
+        Roda em um armazenamento isolado, sem tocar nos dados reais do app.</p>
+    </div>
+    <div class="tests-head-actions">
+      <button type="button" class="btn btn-primary" id="runTests">Rodar novamente</button>
+    </div>
+  </header>
+
+  <section class="tests-summary" id="summary" aria-live="polite">
+    <div class="tests-stat"><span class="tests-stat-label">Total</span><strong id="statTotal">—</strong></div>
+    <div class="tests-stat ok"><span class="tests-stat-label">Passou</span><strong id="statPassed">—</strong></div>
+    <div class="tests-stat fail"><span class="tests-stat-label">Falhou</span><strong id="statFailed">—</strong></div>
+    <div class="tests-stat"><span class="tests-stat-label">Tempo</span><strong id="statMs">—</strong></div>
+  </section>
+
+  <main class="tests-results" id="results"></main>
+
+  <footer class="tests-foot">
+    <span>HeraFit · Trabalho de Conclusão de Curso</span>
+    <span id="stamp"></span>
+  </footer>
+
+  <script>
+    window.HERAFIT_STORAGE_KEY = "herafit.tests.v1";
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/exphotos.js"></script>
+  <script src="js/foodphotos.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/tests.js"></script>
+</body>
+
+</html>

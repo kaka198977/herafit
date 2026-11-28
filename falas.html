@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeraFit — falas individuais (6 pessoas)</title>
+<style>
+  :root{--bg:#080d11;--panel:#0e151b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--txt:#e7eef6;--muted:#9fb0c0;--dim:#6b8095;--lime:#97c562}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(151,197,98,.10),transparent 60%),var(--bg);color:var(--txt);font:16px/1.62 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 22px 80px}
+  header.topo{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .brand b{font-size:19px;letter-spacing:-.02em}
+  .brand span{color:var(--dim);font-size:13px}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:6px 0 10px}
+  h1 small{display:block;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px}
+  nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--txt);text-decoration:none;font-size:14px;font-weight:600}
+  .chip:hover{border-color:var(--lime);color:var(--lime)}
+  section.pessoa{background:linear-gradient(170deg,var(--panel),#0b1218);border:1px solid var(--line);border-radius:18px;padding:26px 26px 18px;margin:0 0 26px;break-inside:avoid}
+  .kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  .nome{font-size:23px;margin:6px 0 2px;letter-spacing:-.02em}
+  .resumo{margin:0 0 8px;color:var(--dim);font-size:14px}
+  h1.doc{display:none}
+  h2{font-size:18px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:-.01em}
+  h3{font-size:15.5px;margin:18px 0 6px;color:#d9e6f2}
+  h4{font-size:14px;margin:14px 0 4px;color:var(--muted)}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:5px 0}
+  ul.check{list-style:none;margin-left:2px}
+  ul.check li{display:flex;gap:9px;align-items:flex-start}
+  ul.check .box{color:var(--lime);font-size:15px;line-height:1.5}
+  blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--lime);background:rgba(151,197,98,.07);border-radius:0 10px 10px 0;color:#dbe8f3}
+  blockquote p{margin:0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:rgba(255,255,255,.04);font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  td strong{color:#fff}
+  hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+  .back{margin:18px 0 0;font-size:13px}
+  .back a{color:var(--dim);text-decoration:none}
+  .back a:hover{color:var(--lime)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--txt);font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--lime);color:#08120a;border-color:var(--lime)}
+  footer{margin-top:30px;color:var(--dim);font-size:13px;text-align:center}
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    nav.chips,.actions,.back,footer{display:none!important}
+    section.pessoa{border:0;border-radius:0;padding:0 0 18px;margin:0;background:#fff;break-after:page;page-break-after:always}
+    .kicker{color:#4b7a26}
+    h1,h2,h3,.nome{color:#111}
+    h2{border-top:1px solid #ccc}
+    blockquote{background:#f4f8ee;border-left-color:#4b7a26;color:#222}
+    code{background:#eee;color:#222}
+    th{background:#f2f2f2;color:#333}
+    th,td{border-color:#ccc}
+    a{color:#111;text-decoration:none}
+  }
+</style>
+</head>
+<body id="topo">
+<div class="wrap">
+  <header class="topo">
+    <div class="brand"><b>HeraFit</b><span>Defesa de TCC · falas individuais</span></div>
+    <h1>Quem fala o quê<small>6 pessoas · 31 slides · 17 minutos. Cada seção é o material de estudo de uma pessoa — com o roteiro palavra por palavra, o que estudar e as perguntas que ela responde.</small></h1>
+    <div class="actions">
+      <button class="btn primary" onclick="window.print()">Imprimir / salvar PDF</button>
+      <a class="btn" href="DIVISAO-DA-FALA.md">Documento-mestre (md)</a>
+    </div>
+    <nav class="chips"><a class="chip" href="#ana">Ana</a><a class="chip" href="#caua">Cauã</a><a class="chip" href="#gabriel">Gabriel</a><a class="chip" href="#isadorab">Isadora B.</a><a class="chip" href="#isadorar">Isadora R.</a><a class="chip" href="#thomas">Thomas</a></nav>
+  </header>
+  <section class="pessoa" id="ana"><p class="kicker">Fala individual</p><h2 class="nome">Ana Vitória Maria da Costa</h2><p class="resumo">Abertura: problema, justificativa e objetivos · 3:30</p><h1 class="doc">Ana Vitória Maria da Costa  <small> Abertura</small></h1>
+<p><strong>Slides 1–5 · 3:30 · você abre a apresentação e apresenta o grupo</strong></p>
+<blockquote><strong>Sua missão:</strong> a plateia precisa entender <em>o que é o HeraFit</em> em 20 segundos e <em>por que ele precisava existir</em> em 2 minutos. Você é a âncora: se você começar tranquila, os outros cinco ficam tranquilos.  Não leia o slide. O slide tem palavra-chave; a frase está no painel <code>N</code> do deck (que tem exatamente este roteiro).</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Capa</td>
+<td>0:20</td>
+<td>marca, título, os seis integrantes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Roteiro da apresentação</td>
+<td>0:30</td>
+<td>os seis blocos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Problema</td>
+<td>1:00</td>
+<td>quatro apps separados vs. histórico picado</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trabalhos relacionados</td>
+<td>0:50</td>
+<td>comparação de 5 apps, linha do HeraFit em verde</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Objetivos</td>
+<td>0:50</td>
+<td>objetivo geral + seis específicos</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 1 — Capa (0:20)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Boa tarde. Meu nome é Ana Vitória e este é o <strong>HeraFit</strong> — uma plataforma web que integra treino de força, nutrição, esporte e competição em um único lugar, funcionando offline e sem enviar nenhum dado do usuário para fora do dispositivo. Somos seis: eu, Cauã, Gabriel, Isadora Barbosa, Isadora Rodrigues e Thomas."</blockquote>
+<p><strong>Faça:</strong> olhe para a banca (não para a tela) nos dois primeiros segundos. Respire antes de começar — este slide serve para você se situar.</p>
+<h3>Slide 2 — Roteiro da apresentação (0:30) <em>(opcional: sai na versão enxuta)</em></h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"A apresentação tem seis blocos: problema, fundamentação, solução, demonstração, resultados e conclusão. A demonstração é o centro — o resto existe para justificar as decisões que vocês vão ver na tela. São cerca de 17 minutos, com o app rodando ao vivo."</blockquote>
+<p><strong>Faça:</strong> aponte os blocos com a mão, não leia os seis. Se a banca avisar que o tempo é curto, diga: <em>"posso pular a fundamentação e ir direto para a demonstração"</em>.</p>
+<h3>Slide 3 — Problema (1:00)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Quem treina hoje precisa de três ou quatro aplicativos: um para a ficha, um para a dieta, um para o esporte — e nenhum para a motivação. O resultado é um histórico picado, que não conversa entre si, e a adesão cai justamente quando o retorno visual desaparece. Nossa pergunta de pesquisa foi: <strong>é possível integrar treino, nutrição, esporte e competição em uma aplicação web única, que funcione offline e mantenha o dado de saúde sob controle de quem treina?</strong>"</blockquote>
+<p><strong>Faça:</strong> mostre os quatro cartões com a mão ("um app para cada coisa"). Termine lendo a pergunta de pesquisa — ela é a espinha dorsal do trabalho e volta em todos os blocos seguintes.</p>
+<h3>Slide 4 — Trabalhos relacionados (0:50) <em>(opcional)</em></h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Comparamos cinco aplicativos de referência. Nenhum cobre as quatro frentes ao mesmo tempo — e nenhum combina isso com funcionamento offline e ausência de cadastro. A lacuna não é fazer melhor cada função isolada: é fazer tudo conversar."</blockquote>
+<p><strong>Faça:</strong> destaque a linha do HeraFit, que está em verde. <strong>Não fale mal dos concorrentes</strong> — são referências de mercado, não adversários. Se perguntarem como foi feita a comparação: <em>"análise de recursos públicos divulgados, em novembro de 2026"</em>.</p>
+<h3>Slide 5 — Objetivos (0:50)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"O objetivo geral é construir e avaliar esse artefato. Os específicos são os seis passos mensuráveis que vocês vão verificar slide a slide: requisitos, modelo de domínio, seis módulos, recomendações locais, offline e acessibilidade, e validação automatizada."</blockquote>
+<p><strong>Faça:</strong> leia o objetivo geral inteiro — é o que a banca vai cobrar no fim. Se perguntarem <em>"o que é avaliar?"</em>: <strong>113 testes automatizados + roteiro de validação documentado</strong>.</p>
+<hr>
+<h2>3. Sua saída de cena</h2>
+<p>Depois do slide 5, <strong>passe a palavra com esta frase</strong> (decore):</p>
+<blockquote>"Se esse é o objetivo, o primeiro passo é saber em que base científica cada regra se apoia. <strong>Cauã</strong> vai mostrar de onde vêm as fórmulas e como os requisitos foram levantados."</blockquote>
+<p>Aí você recua meio passo e fica de frente para a banca.</p>
+<hr>
+<h2>4. O que estudar (na ordem, ~40 min)</h2>
+<ol>
+<li><strong>O produto em uma frase.</strong> Treino + dieta + esporte + liga, num app só, offline, sem cadastro, com os dados no aparelho. Se você só decorar isso, já passa no primeiro minuto.</li>
+<li><strong>Os quatro apps do problema</strong> (slide 3). Saiba dar um exemplo de cada frente e por que eles não conversam.</li>
+<li><strong>A pergunta de pesquisa</strong> (slide 3, última frase). Decore: é a frase que amarra o TCC.</li>
+<li><strong>Os cinco concorrentes e a lacuna</strong> (slide 4): ninguém tem as quatro frentes + offline + sem cadastro ao mesmo tempo.</li>
+<li><strong>Objetivo geral x específicos</strong> (slide 5): 1 geral + 6 específicos, e cada específico virou uma seção do TCC.</li>
+<li><strong>O que significa "avaliar o artefato"</strong>: 113 testes automatizados (13 grupos) + roteiro de validação das 11 telas. É validação <strong>técnica</strong>, não com usuários — isso está nas limitações, e quem responde é o Cauã e a Isadora Rodrigues.</li>
+<li><strong>Onde está no projeto:</strong> <code>docs/REQUISITOS.md</code> (escopo) e <code>docs/ROTEIRO-APRESENTACAO.md</code> §2 (abertura). Visão rápida: <code>README.md</code>.</li>
+</ol>
+<hr>
+<h2>5. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"Por que esse tema?"</td>
+<td>"Porque a fragmentação é o motivo real do abandono: o usuário tem quatro apps e nenhum histórico único. O HeraFit parte do princípio de que adesão depende de retorno visual integrado."</td>
+</tr>
+<tr>
+<td>"Qual é a lacuna que vocês identificaram?"</td>
+<td>"Nenhum dos cinco apps comparados reúne treino, dieta, esporte e competição com offline e sem cadastro. A lacuna é a integração, não a função isolada."</td>
+</tr>
+<tr>
+<td>"Como compararam os aplicativos?"</td>
+<td>"Análise de recursos públicos divulgados por cada um, em novembro de 2026, organizada em uma matriz de presença e ausência. Não foi teste de usabilidade com usuários."</td>
+</tr>
+<tr>
+<td>"Quantos requisitos e o que é rastreável?"</td>
+<td>"54 requisitos: 36 funcionais e 18 não funcionais. Cada um aponta para o arquivo que implementa, o teste que cobre e a captura que comprova — a matriz está em <code>docs/REQUISITOS.md</code>."</td>
+</tr>
+<tr>
+<td>"Qual objetivo específico foi mais difícil?"</td>
+<td>"Os seis módulos conversando sem backend: cada decisão de estado afeta treino, dieta e liga ao mesmo tempo. O Gabriel responde a parte técnica com mais detalhe."</td>
+</tr>
+<tr>
+<td>"Isso não é só mais um app de treino?"</td>
+<td>"App de treino não tem liga, quadra nem dieta no mesmo histórico. E o diferencial de engenharia é rodar offline, sem cadastro e sem nenhuma dependência externa."</td>
+</tr>
+</tbody></table>
+<p><strong>Se a pergunta for de outro bloco:</strong> <em>"Essa é uma pergunta de arquitetura — o Gabriel responde com precisão."</em> (e passe a palavra).</p>
+<hr>
+<h2>6. Não faça</h2>
+<ul>
+<li>Não comece com "bom, né, então…". Comece com "Boa tarde."</li>
+<li>Não leia os seis blocos do slide 2 — aponte.</li>
+<li>Não diga "é um app simples" nem "é só um TCC".</li>
+<li>Não prometa usuários reais, app nativo ou wearable: nada disso existe.</li>
+</ul>
+<hr>
+<h2>7. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei o bloco inteiro em voz alta 2× e coube em <strong>3:30</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Decorei a frase de passagem para o Cauã.</li>
+<li><span class="box">&#9744;</span>Sei responder às 6 perguntas da seção 5 sem olhar.</li>
+<li><span class="box">&#9744;</span>Sei dizer a pergunta de pesquisa sem ler.</li>
+<li><span class="box">&#9744;</span>Abri o deck e conferi que meu nome aparece nos slides 1–5 (painel <code>N</code> e sumário <code>G</code>).</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section><section class="pessoa" id="caua"><p class="kicker">Fala individual</p><h2 class="nome">Cauã Roberto Maciel</h2><p class="resumo">Fundamentação, metodologia e requisitos · 2:20</p><h1 class="doc">Cauã Roberto Maciel  <small> Fundamentação, metodologia e requisitos</small></h1>
+<p><strong>Slides 6–8 · 2:20 · você é o "guardião da base científica"</strong></p>
+<blockquote><strong>Sua missão:</strong> provar que nenhuma regra do app foi inventada. Cada cálculo tem uma fonte; cada requisito tem um destino. Você também é o dono das <strong>fórmulas</strong> na arguição (backup <strong>B2</strong>) e do <strong>cronograma</strong> (backup <strong>B5</strong>).</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>6</td>
+<td>Fundamentação teórica</td>
+<td>1:00</td>
+<td>fisiologia + computação, com as fontes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Metodologia</td>
+<td>0:40</td>
+<td>pesquisa aplicada + Design Science em 3 ciclos</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Requisitos</td>
+<td>0:40</td>
+<td>54 requisitos: 36 RF + 18 RNF, rastreáveis</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Backup · Fórmulas implementadas</td>
+<td>—</td>
+<td>só se perguntarem das contas</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Backup · Cronograma executado</td>
+<td>—</td>
+<td>só se perguntarem de prazo</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 6 — Fundamentação teórica (1:00)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Cada regra do app tem uma fonte. As cargas seguem <strong>sobrecarga progressiva</strong>; o gasto energético usa <strong>Mifflin-St Jeor</strong> para a taxa metabólica e o <strong>Compendium</strong> para o custo das atividades; a estimativa de força máxima usa <strong>Epley</strong>. Do lado da computação, <strong>PWA</strong>, <strong>WCAG</strong> e engenharia de software orientam a construção."</blockquote>
+<p><strong>Faça:</strong> não leia autor por autor — agrupe em "fisiologia" e "computação". Diga qual fórmula está implementada e onde: tudo em <code>store.js</code>.</p>
+<h3>Slide 7 — Metodologia (0:40)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"A pesquisa é aplicada, de abordagem qualitativa, com objetivo exploratório e procedimento de <strong>pesquisa-ação</strong>: cada ciclo de Design Science gerou um protótipo, que foi avaliado e virou requisito do ciclo seguinte. Foram três ciclos: o primeiro estruturou o domínio, o segundo integrou esporte, quadras e liga, e o terceiro fechou qualidade, acessibilidade e a IA."</blockquote>
+<p><strong>Faça:</strong> explique o ciclo em 20 segundos, sem decorar as seis caixas do diagrama. Se perguntarem de validação com usuários: <strong>está nas limitações — a validação foi técnica</strong>.</p>
+<h3>Slide 8 — Requisitos (0:40)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"São 54 requisitos rastreáveis: 36 funcionais e 18 não funcionais. Cada requisito aponta para o arquivo que o implementa, para o teste que o cobre e, quando existe, para a captura de tela que comprova."</blockquote>
+<p><strong>Faça:</strong> cite os três requisitos mais difíceis (progressão segura, conflito de reserva e assistente sem alucinar) — eles mostram engenharia, não só tela. Se a banca pedir a matriz: <code>docs/REQUISITOS.md</code>.</p>
+<hr>
+<h2>3. Suas duas entradas extras</h2>
+<p><strong>Se a banca pedir as contas → backup B2 (Fórmulas).</strong> Decore os três números do exemplo:</p>
+<table><thead><tr>
+<th>Conta</th>
+<th>Resultado</th>
+<th>Onde está</th>
+</tr></thead><tbody>
+<tr>
+<td>TMB (Mifflin-St Jeor) do perfil de exemplo</td>
+<td><strong>1.774 kcal</strong></td>
+<td><code>Store.bmr()</code></td>
+</tr>
+<tr>
+<td>Futebol, 60 min, intensidade média</td>
+<td><strong>672 kcal</strong></td>
+<td><code>Store.sportKcal()</code> / Compendium</td>
+</tr>
+<tr>
+<td>1RM estimado de 90 kg × 8</td>
+<td><strong>101,3 kg</strong></td>
+<td><code>Store.e1rm()</code> (Epley)</td>
+</tr>
+</tbody></table>
+<p><strong>Se perguntarem de prazo → backup B5 (Cronograma).</strong> Três ciclos, cada um terminando com o app funcionando — nunca código quebrado.</p>
+<hr>
+<h2>4. Sua saída de cena</h2>
+<blockquote>"Requisitos definidos. Agora <strong>Gabriel</strong> mostra como isso está construído por dentro — três camadas e uma única chave de estado."</blockquote>
+<hr>
+<h2>5. O que estudar (na ordem, ~50 min)</h2>
+<ol>
+<li><strong>Mifflin-St Jeor</strong> — a fórmula da taxa metabólica basal: <code>10×peso + 6,25×altura − 5×idade + 5 (homem) / −161 (mulher)</code>. Saiba explicar <em>por que ela e não Harris-Benedict</em>: é mais precisa na população atual e é a referência usada em nutrição.</li>
+<li><strong>Compendium of Physical Activities</strong> — tabela de MET/kcal por minuto por modalidade. O app multiplica pelo peso e pela intensidade.</li>
+<li><strong>Epley</strong> — <code>1RM = peso × (1 + reps/30)</code>. Serve para comparar séries diferentes na mesma régua.</li>
+<li><strong>Sobrecarga progressiva</strong> — o princípio do treinamento de força: aumentar estímulo de forma controlada. No app: só sobe carga quando todas as séries são completadas (+2,5 kg).</li>
+<li><strong>Design Science Research / pesquisa-ação</strong> — construir um artefato e avaliá-lo em ciclos. Nome dos autores está no TCC; o que você precisa saber é <em>o ciclo</em>: requisito → protótipo → avaliação → novo requisito.</li>
+<li><strong>WCAG 2.1 AA e PWA</strong> — acessibilidade (contraste, foco visível, navegação por teclado) e aplicação web instalável/offline. Se aprofundarem, quem responde é o <strong>Thomas</strong>.</li>
+<li><strong>Requisito funcional x não funcional</strong> — exemplo prático: "registrar treino" é funcional; "funcionar offline" e "carregar em menos de 1 s" são não funcionais.</li>
+<li><strong>Rastreabilidade</strong> — requisito → código → teste → captura. A matriz está em <code>docs/REQUISITOS.md</code>.</li>
+<li><strong>Se quiser ler o TCC:</strong> capítulo de fundamentação e o de metodologia. Nada além disso.</li>
+</ol>
+<hr>
+<h2>6. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"De onde vêm essas fórmulas?"</td>
+<td>"Mifflin-St Jeor para a taxa metabólica basal, Compendium of Physical Activities para o gasto por modalidade e Epley para a estimativa de 1RM. As três estão implementadas no <code>store.js</code> e cobertas por teste com valores conhecidos."</td>
+</tr>
+<tr>
+<td>"Por que Mifflin e não Harris-Benedict?"</td>
+<td>"Mifflin-St Jeor é mais precisa na população atual e é a referência mais usada em nutrição clínica. Harris-Benedict superestima o gasto em boa parte dos casos."</td>
+</tr>
+<tr>
+<td>"O que é Design Science e por que usou?"</td>
+<td>"É a metodologia em que você constrói um artefato e o avalia em ciclos. Foi o que permitiu que cada protótipo virasse requisito do ciclo seguinte — três ciclos, três versões funcionais."</td>
+</tr>
+<tr>
+<td>"O que mudou em cada ciclo?"</td>
+<td>"O ciclo 1 estruturou domínio, perfil e treino; o ciclo 2 integrou esporte, quadras, liga, agenda e PWA; o ciclo 3 fechou qualidade, acessibilidade, IA e as fotos reais."</td>
+</tr>
+<tr>
+<td>"Quantos requisitos e como garante rastreabilidade?"</td>
+<td>"54: 36 funcionais e 18 não funcionais. Cada linha da matriz aponta arquivo, teste e captura — está em <code>docs/REQUISITOS.md</code>."</td>
+</tr>
+<tr>
+<td>"Por que não validou com usuários?"</td>
+<td>"A validação foi técnica: 113 testes automatizados e um roteiro de validação das 11 telas. Um estudo com usuários é declarado como limitação e como trabalho futuro."</td>
+</tr>
+<tr>
+<td>"Qual a conta do futebol?"</td>
+<td>"60 minutos de futebol recreativo a intensidade média dão 672 kcal para o perfil de exemplo, pelo kcal/min do Compendium ajustado por peso. A conta está no backup B2."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. Não faça</h2>
+<ul>
+<li>Não leia autor por autor. A banca não quer a lista de referências: quer saber <strong>onde a regra está no código</strong>.</li>
+<li>Não diga "usamos a fórmula do Harris-Benedict" (é Mifflin).</li>
+<li>Não invente número de usuários testados. Não houve.</li>
+<li>Não confunda requisito com funcionalidade: 54 requisitos cobrem 11 telas, não são 54 telas.</li>
+</ul>
+<hr>
+<h2>8. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei os três slides em <strong>2:20</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Sei as três fórmulas de cabeça (nome + para que serve + onde está no código).</li>
+<li><span class="box">&#9744;</span>Decorei os três números do backup B2: 1.774 kcal, 672 kcal, 101,3 kg.</li>
+<li><span class="box">&#9744;</span>Sei os três ciclos na ordem, cada um com uma frase.</li>
+<li><span class="box">&#9744;</span>Decorei a frase de passagem para o Gabriel.</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section><section class="pessoa" id="gabriel"><p class="kicker">Fala individual</p><h2 class="nome">Gabriel Kaique Correia da Luz</h2><p class="resumo">Arquitetura, dados e o código da carga · 2:15</p><h1 class="doc">Gabriel Kaique Correia da Luz  <small> Arquitetura, dados e o código da carga</small></h1>
+<p><strong>Slides 9, 10 e 18 · 2:15 · você é o dono técnico (e o operador do notebook)</strong></p>
+<blockquote><strong>Sua missão:</strong> mostrar que o app é engenharia, não tela bonita. Você tem <strong>duas entradas</strong>: a primeira (slides 9–10) explica como está construído; a segunda (slide 18) volta com código na mão para provar que o app prescreve carga.  <strong>Você também é o operador.</strong> Só você toca no teclado: deck, app e QR. Os outros pedem com um gesto de dedo.</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>9</td>
+<td>Arquitetura</td>
+<td>0:50</td>
+<td>três camadas, setas de dependência</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Modelo de dados</td>
+<td>0:40</td>
+<td>uma chave versionada + migração + exportação</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Código: carga e recorde</td>
+<td>0:45</td>
+<td><code>exercisePR()</code> com e1RM + cartões da regra</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Backup · Matriz de rastreabilidade</td>
+<td>—</td>
+<td>se pedirem "onde isso está no código?"</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Backup · Segurança e privacidade</td>
+<td>—</td>
+<td>se pedirem de segurança/LGPD</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Backup · Decisões técnicas</td>
+<td>—</td>
+<td>se pedirem "por que não usou X?"</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 9 — Arquitetura (0:50)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"A arquitetura é em três camadas: conteúdo, domínio e apresentação. Não usei framework nem build: são scripts clássicos, o que permite abrir o arquivo direto no navegador, sem instalar nada — e mantém a separação de responsabilidades que um framework daria."</blockquote>
+<p><strong>Faça:</strong> use a mão para mostrar as setas — <strong>as views nunca falam com o armazenamento direto</strong>. Diga que <code>store.js</code> é o coração testável: 113 testes rodam sem UI.</p>
+<h3>Slide 10 — Modelo de dados (0:40) <em>(opcional: sai na versão enxuta)</em></h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Todo o estado vive em uma única chave versionada do localStorage. Há migração automática da chave antiga, exportação em JSON para backup e CSV para análise externa."</blockquote>
+<p><strong>Faça:</strong> mostre que a versão está na própria chave (<code>herafit.state.v1</code>). Explique a migração: quem já usava a versão anterior não perde dados. Feche com privacidade: <strong>nada sai do dispositivo</strong> (é o RNF-05).</p>
+<h3>Saída 1 → Isadora Barbosa</h3>
+<blockquote>"Com a estrutura definida, <strong>Isadora Barbosa</strong> mostra como isso aparece para quem usa — com o app aberto ao vivo."</blockquote>
+<p><em>(Aqui você troca de janela: deixa o deck e abre o app, já no Início. Deixe o app pronto <strong>antes</strong> de passar a palavra.)</em></p>
+<h3>Slide 18 — Código: carga e recorde (0:45)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Só um trecho de código para provar uma afirmação: o app não só registra carga, ele prescreve. Toda série concluída vira um <strong>e1RM</strong> pela fórmula de Epley, o que permite comparar 30 kg por 10 repetições com 34 kg por 6 na mesma régua — recorde é o maior e1RM do histórico, não o maior peso solto. E quando o usuário fecha todas as séries de um exercício, a próxima ficha já vem com <strong>2,5 kg a mais</strong>: sobrecarga progressiva sem planilha."</blockquote>
+<p><strong>Faça:</strong> aponte a linha <code>const e = e1rm(it.weight, it.reps)</code> na tela. Se a banca gostar, mostre a ficha com a carga subindo depois de uma sessão completa. <strong>Antecipe a crítica</strong>: "é uma regra simples e conservadora, 2,5 kg, coberta por teste automatizado".</p>
+<hr>
+<h2>3. Suas saídas de cena</h2>
+<table><thead><tr>
+<th>Depois de</th>
+<th>Diga</th>
+</tr></thead><tbody>
+<tr>
+<td>Slide 10</td>
+<td>"Com a estrutura definida, <strong>Isadora Barbosa</strong> mostra o app rodando ao vivo."</td>
+</tr>
+<tr>
+<td>Slide 18</td>
+<td>"E como garantimos que isso não quebra? <strong>Thomas</strong>."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. O que estudar (na ordem, ~60 min)</h2>
+<ol>
+<li><strong>As três camadas</strong> (slide 9): <code>data.js</code> (conteúdo) → <code>store.js</code> (domínio, regras e persistência) → <code>views/</code> (apresentação). Regra de ouro: <strong>view não escreve no storage</strong>; ela chama o <code>Store</code>.</li>
+<li><strong>Por que não React/framework</strong>: sem build, abre com duplo clique, funciona em <code>file://</code>, zero dependências, mesma separação de responsabilidades. O que se perde: reatividade automática e roteamento prontos.</li>
+<li><strong>Estado único e versionado</strong>: chave <code>herafit.state.v1</code>; <code>load()</code> normaliza campos faltando (testa se cada coleção é array) e migra nomes antigos; <code>save()</code> trata quota cheia.</li>
+<li><strong>Exportação</strong>: JSON completo (backup) e CSV com separador <code>;</code> e <code>pt-BR</code> (abre no Excel sem ajuste).</li>
+<li><strong>e1RM / Epley</strong> (slide 18): <code>peso × (1 + reps/30)</code>; o PR é o <strong>maior e1RM</strong>, não o maior peso; progressão de +2,5 kg só quando <strong>todas</strong> as séries são completadas.</li>
+<li><strong>Privacidade/LGPD</strong> (backup B3): não existe servidor, então não existe vazamento de servidor; não há CSP formal (limitação declarada); limpar o cache apaga os dados — a mitigação é o backup em JSON.</li>
+<li><strong>Se quiser ler o TCC:</strong> capítulo de arquitetura/modelagem e <code>docs/ARQUITETURA.md</code> + <code>docs/MODELO-DE-DADOS.md</code> (são curtos).</li>
+</ol>
+<hr>
+<h2>5. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"Por que não usou React/Vue?"</td>
+<td>"Porque o requisito era rodar abrindo o arquivo, sem instalar nada e sem build — e a separação em camadas que um framework dá eu obtive com três arquivos e um contrato claro. O que se perde é reatividade automática; o ganho é portabilidade e zero dependências."</td>
+</tr>
+<tr>
+<td>"Onde ficam os dados? E se o usuário limpar o cache?"</td>
+<td>"Em uma única chave do <code>localStorage</code>, versionada. Se limpar o cache, os dados vão embora — por isso existe exportação JSON de backup e CSV para análise."</td>
+</tr>
+<tr>
+<td>"Como o app calcula o recorde?"</td>
+<td>"Por e1RM (Epley): cada série concluída vira uma estimativa de 1RM, e o recorde é o maior valor do histórico. Assim 30 kg × 10 e 34 kg × 6 são comparáveis."</td>
+</tr>
+<tr>
+<td>"Por que +2,5 kg e não mais?"</td>
+<td>"É conservador de propósito: progressão segura é requisito de domínio, não atalho de performance. E só sobe quando todas as séries do exercício foram completadas."</td>
+</tr>
+<tr>
+<td>"Isso é seguro? Tem autenticação?"</td>
+<td>"Não há autenticação porque não há servidor: o dado de saúde fica no dispositivo do próprio usuário. É o padrão de privacidade do projeto — e a ausência de CSP formal está declarada como limitação."</td>
+</tr>
+<tr>
+<td>"Como sabe que não quebrou ao mudar algo?"</td>
+<td>"113 testes automatizados rodam em menos de 100 ms e cobrem o domínio sem tocar na UI — inclusive migração de dados e progressão de carga."</td>
+</tr>
+<tr>
+<td>"Dá para multiusuário / liga entre pessoas reais?"</td>
+<td>"Só com backend, autenticação e modelagem relacional — está nos trabalhos futuros. O modelo de dados já está documentado para essa evolução."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Não faça</h2>
+<ul>
+<li>Não diga que o app "não tem arquitetura porque é pequeno". Ele tem três camadas explícitas.</li>
+<li>Não chame o <code>localStorage</code> de banco de dados. É armazenamento local do navegador, chave única versionada.</li>
+<li>Não prometa backend. Não existe.</li>
+<li><strong>Não mexa no teclado enquanto outra pessoa fala.</strong> Prepare a próxima tela antes de passar a palavra.</li>
+</ul>
+<hr>
+<h2>7. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei os três slides em <strong>2:15</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Sei explicar as três camadas em uma frase e com as mãos.</li>
+<li><span class="box">&#9744;</span>Tenho a resposta pronta para "por que não React?" (decisão → alternativa → o que se perde).</li>
+<li><span class="box">&#9744;</span>Sei a conta do e1RM com números e por que comparar por e1RM.</li>
+<li><span class="box">&#9744;</span>Ensaiei a troca de janela (deck → app) sem aparecer a área de trabalho.</li>
+<li><span class="box">&#9744;</span>Conferi no sumário (<code>G</code>) que os slides 9, 10 e 18 estão no meu nome.</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section><section class="pessoa" id="isadorab"><p class="kicker">Fala individual</p><h2 class="nome">Isadora Barbosa</h2><p class="resumo">Demo de treino + resultados e limitações · 2:55</p><h1 class="doc">Isadora Barbosa  <small> Demonstração de treino + resultados e limitações</small></h1>
+<p><strong>Slides 11, 12, 21 e 22 · 2:55 · você é a voz da demonstração</strong></p>
+<blockquote><strong>Sua missão:</strong> você é a pessoa que faz o app acontecer na frente da plateia. A demo é o centro da apresentação — se ela travar, a banca lembra disso. Por isso: <strong>o Gabriel opera, você fala</strong>. Você aponta, ele clica.  Você tem <strong>duas entradas</strong>: a demo do treino (11–12) e o fechamento dos números (21–22).</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>11</td>
+<td>Demonstração: início e treinos</td>
+<td>1:00</td>
+<td>tela de início do app + fichas por dia</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Demonstração: sessão e progressão</td>
+<td>0:50</td>
+<td>sessão ativa, séries marcadas, resumo</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Resultados</td>
+<td>0:35</td>
+<td>os números do artefato</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Limitações e ameaças à validade</td>
+<td>0:30</td>
+<td>o que <strong>não</strong> foi feito</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 11 — Demonstração: início e treinos (1:00)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Esta é a tela de início: em uma olhada o usuário vê o treino do dia, o score de adesão, as calorias e a água. Ao lado, as fichas por dia da semana, com a divisão muscular e o total de séries."</blockquote>
+<p><strong>Faça (peça ao Gabriel, um dedo para cada ação):</strong></p>
+<ol>
+<li>Início → aponte o <strong>score 0–100</strong> e diga: <em>"é adesão, não performance"</em>.</li>
+<li>Aba <strong>Treinos</strong> → mostre que cada ficha tem <strong>foto real</strong> do exercício.</li>
+<li>Se o tempo estiver curto, pule direto para a sessão no slide seguinte.</li>
+</ol>
+<h3>Slide 12 — Demonstração: sessão e progressão (0:50)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Durante o treino, cada série é marcada e a sessão sobrevive a recarregar a página. Ao finalizar, o app mostra volume e duração — e só aumenta a carga dos exercícios em que todas as séries foram completadas."</blockquote>
+<p><strong>Faça:</strong></p>
+<ol>
+<li>Inicie a sessão e marque 3 séries.</li>
+<li><strong>Recarregue a página ao vivo</strong> (F5) — é o momento de maior impacto da demo: a sessão continua lá (RNF-09).</li>
+<li>Finalize e mostre o resumo com volume e duração.</li>
+</ol>
+<h3>Slide 21 — Resultados (0:35)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Em números: 11 telas, 58 exercícios com foto real, 77 alimentos com foto, 8 modalidades, 4 quadras, 113 testes verdes, 9.320 linhas de JavaScript e <strong>nenhuma dependência externa</strong>."</blockquote>
+<p><strong>Faça:</strong> deixe a banca ler por 3 segundos <strong>antes</strong> de falar. Termine pelo "0 dependências" — é o diferencial de engenharia. Não prometa métrica que não foi medida.</p>
+<h3>Slide 22 — Limitações e ameaças à validade (0:30)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"As limitações são conscientes e declaradas: sem backend, rivais simulados, estimativas calóricas que não são prescrição e validação técnica, sem teste com usuários externos."</blockquote>
+<p><strong>Faça:</strong> declare com o queixo erguido. <strong>Declarar limitação não tira nota; esconder, sim.</strong> Diferencie limitação de defeito: nada aqui é bug, é escopo. Emende nos trabalhos futuros (que são da Isadora Rodrigues).</p>
+<hr>
+<h2>3. Suas duas saídas de cena</h2>
+<table><thead><tr>
+<th>Depois de</th>
+<th>Diga</th>
+</tr></thead><tbody>
+<tr>
+<td>Slide 12</td>
+<td>"Do treino para o prato: <strong>Isadora Rodrigues</strong> mostra o segundo módulo."</td>
+</tr>
+<tr>
+<td>Slide 22</td>
+<td>"O que vem depois disso? <strong>Isadora Rodrigues</strong>."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. O que estudar (na ordem, ~45 min)</h2>
+<ol>
+<li><strong>O que é o "score do dia"</strong>: 0–100 que combina treino (30), calorias dentro da faixa (25), proteína (20), água (15) e esporte (10). É <strong>adesão</strong>, não performance — decore essa frase.</li>
+<li><strong>Ficha x sessão</strong>: ficha é o plano (exercícios, séries, reps, carga); sessão é a execução do dia, com cada série marcada e o tempo correndo.</li>
+<li><strong>Persistência da sessão ativa</strong>: se recarregar o navegador no meio do treino, nada se perde. É o requisito RNF-09 e o momento mais forte da demo.</li>
+<li><strong>O que a finalização grava</strong>: data, duração, séries feitas, volume total (kg) e itens por exercício — é o que alimenta progresso, recordes e liga.</li>
+<li><strong>Progressão</strong>: só sobe carga quando todas as séries foram completadas (+2,5 kg). Segurança antes de performance.</li>
+<li><strong>Os números do slide 21</strong> (decore 4): 11 telas, 58 exercícios, 77 alimentos, 113 testes, 0 dependências.</li>
+<li><strong>As 4 limitações do slide 22</strong>, na ordem em que você vai falar.</li>
+<li><strong>Se quiser ler:</strong> <code>docs/ROTEIRO-APRESENTACAO.md</code> §3.2 (treinos) e §5 (resultados e limitações).</li>
+</ol>
+<hr>
+<h2>5. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"O que é esse score?"</td>
+<td>"É um índice de adesão de 0 a 100: treino, calorias na faixa da meta, proteína, água e esporte. Ele não mede performance nem substitui avaliação física."</td>
+</tr>
+<tr>
+<td>"Se eu fechar o navegador no meio do treino, perco?"</td>
+<td>"Não. A sessão ativa é persistida a cada série marcada — recarregar ou fechar e voltar mantém tudo."</td>
+</tr>
+<tr>
+<td>"Como o app decide aumentar a carga?"</td>
+<td>"Só quando todas as séries do exercício foram completadas, com +2,5 kg na ficha seguinte. É progressão conservadora e coberta por teste."</td>
+</tr>
+<tr>
+<td>"Por que os recordes são por e1RM?"</td>
+<td>"Porque pesos e repetições diferentes não são comparáveis diretamente. O e1RM normaliza tudo na mesma régua — o Gabriel explica a conta."</td>
+</tr>
+<tr>
+<td>"Esses números são medidos ou estimados?"</td>
+<td>"Telas, exercícios, alimentos, modalidades e testes são contagens reais do artefato. Já o gasto calórico é estimativa por referência, não prescrição — e isso está nas limitações."</td>
+</tr>
+<tr>
+<td>"Por que não testaram com usuários?"</td>
+<td>"A validação foi técnica: testes automatizados e roteiro de validação das telas. Estudo com usuários é declarado como limitação e está nos trabalhos futuros."</td>
+</tr>
+<tr>
+<td>"Os rivais da liga são reais?"</td>
+<td>"Não, são simulados — é limitação declarada. A liga entre usuários reais exige backend, que está nos trabalhos futuros."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Não faça</h2>
+<ul>
+<li><strong>Não clique você mesma.</strong> Peça ao Gabriel com um dedo. Mão no notebook de outro é o que mais atrapalha uma demo em grupo.</li>
+<li>Não narre o que está fazendo ("agora eu vou clicar aqui") — diga o que <strong>o usuário ganha</strong> com aquilo.</li>
+<li>Não deixe a demo passar de 1:50. Se travar: "vou seguir para o próximo ponto" e siga.</li>
+<li>Não diga "a demo não está funcionando". Diga: "esse é o comportamento, e ele está documentado".</li>
+<li>Não maquie número. Se não foi medido, não cite.</li>
+</ul>
+<hr>
+<h2>7. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei os quatro slides em <strong>2:55</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Ensaei a demo <strong>com o Gabriel</strong> pelo menos 2×, com ele clicando.</li>
+<li><span class="box">&#9744;</span>Sei o que fazer se o app não abrir (o Gabriel tem o ZIP extraído e o <code>rede.cmd</code>).</li>
+<li><span class="box">&#9744;</span>Decorei "é adesão, não performance".</li>
+<li><span class="box">&#9744;</span>Decorei 4 números do slide 21 e as 4 limitações do 22.</li>
+<li><span class="box">&#9744;</span>Decorei minhas duas frases de passagem.</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section><section class="pessoa" id="isadorar"><p class="kicker">Fala individual</p><h2 class="nome">Isadora Rodrigues de Lima</h2><p class="resumo">Demo de dieta, esportes e liga + fechamento · 3:05</p><h1 class="doc">Isadora Rodrigues de Lima  <small> Demonstração de dieta, esportes e liga + fechamento</small></h1>
+<p><strong>Slides 13, 14, 15 e 23–26 · 3:05 · você faz a segunda demo e fecha a apresentação</strong></p>
+<blockquote><strong>Sua missão:</strong> você é a última voz que a banca ouve. A demo de dieta/esporte mostra que o app é integrado de verdade; o fechamento (conclusão + agradecimento) é o que fica na memória.  O Gabriel opera o app. Você fala e aponta.</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>13</td>
+<td>Demonstração: dietas</td>
+<td>0:45</td>
+<td>diário alimentar com foto por alimento</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Demonstração: esportes e quadras</td>
+<td>0:40</td>
+<td>gasto por modalidade + reserva de quadra</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Demonstração: liga e progresso</td>
+<td>0:30</td>
+<td>ranking e evolução</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Trabalhos futuros</td>
+<td>0:25</td>
+<td>backend, ligas reais, wearables, E2E</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Conclusão</td>
+<td>0:25</td>
+<td>as três contribuições</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Referências</td>
+<td>0:10</td>
+<td>não leia — deixe no ar</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Encerramento</td>
+<td>0:10</td>
+<td>agradecimento e abertura para perguntas</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 13 — Demonstração: dietas (0:45)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"No diário alimentar, registrar leva três toques: buscar, ajustar a porção e adicionar. Cada alimento tem foto real, e o recálculo de macros é imediato."</blockquote>
+<p><strong>Faça:</strong> peça "frango" e ajuste para <strong>150 g</strong> ao vivo. Mostre o impacto na meta do dia e na água. Comente o acervo: <strong>77 alimentos, uma foto por alimento</strong>.</p>
+<h3>Slide 14 — Demonstração: esportes e quadras (0:40)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"O módulo esportivo calcula o gasto a partir do kcal por minuto de cada modalidade, ajustado por peso e intensidade, e permite reservar quadra. Duas reservas no mesmo horário são bloqueadas — e a reserva aparece na agenda integrada."</blockquote>
+<p><strong>Faça:</strong> registre uma atividade de 60 min e mostre o gráfico semanal. <strong>Tente o conflito de horário</strong> — é a regra mais visível para a banca. Depois mostre a agenda juntando treino e reserva.</p>
+<h3>Slide 15 — Demonstração: liga e progresso (0:30) <em>(opcional)</em></h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"A liga transforma constância em disputa: ranking por treinos, carga e hidratação. O progresso consolida volume, recordes e medidas."</blockquote>
+<p><strong>Faça:</strong> seja honesta — <strong>os rivais são simulados</strong> (limitação declarada). Mostre o destaque da posição do usuário e pule rápido: o diferencial vem a seguir.</p>
+<h3>Slide 23 — Trabalhos futuros (0:25)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"O caminho natural é backend com autenticação, ligas entre usuários reais, integração com wearables, testes ponta a ponta e um modelo local no dispositivo para respostas abertas sem rede."</blockquote>
+<p><strong>Faça:</strong> ordene por prioridade — <strong>backend primeiro</strong>. Não abra demais: 25 segundos.</p>
+<h3>Slide 24 — Conclusão (0:25)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Concluímos que é possível entregar um produto com regras de negócio reais, acessibilidade, offline e testes usando apenas a plataforma web — e mantendo o dado de saúde sob controle de quem treina. As três contribuições são a <strong>integração</strong>, o <strong>assistente explicável</strong> e a <strong>engenharia sem dependências</strong>."</blockquote>
+<p><strong>Faça:</strong> feche olhando para a banca, não para o slide. Não repita a lista de funcionalidades.</p>
+<h3>Slide 25 — Referências (0:10)</h3>
+<p><strong>Não leia.</strong> Deixe no ar durante as perguntas — a banca costuma conferir uma ou outra. Se pedirem a fonte de uma fórmula, aponte a referência e diga onde está implementada (quem detalha é o Cauã).</p>
+<h3>Slide 26 — Encerramento (0:10)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Obrigado. Ficamos à disposição para as perguntas — e, se quiserem, podemos abrir o app ao vivo para qualquer funcionalidade que tenha ficado em dúvida."</blockquote>
+<p><strong>Faça:</strong> aguarde a primeira pergunta <strong>em silêncio</strong>, sem preencher o vazio. Anote a pergunta antes de responder (ganha 2 segundos de raciocínio).</p>
+<hr>
+<h2>3. Suas duas entradas e a saída final</h2>
+<table><thead><tr>
+<th>Depois de</th>
+<th>Diga</th>
+</tr></thead><tbody>
+<tr>
+<td>Slide 15</td>
+<td>"Falta o diferencial: <strong>Thomas</strong> mostra o assistente que responde com os dados do próprio usuário."</td>
+</tr>
+<tr>
+<td>Slide 26</td>
+<td>(fim) — respire, sorria e espere a banca. Não saia andando.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. O que estudar (na ordem, ~50 min)</h2>
+<ol>
+<li><strong>Três toques para registrar alimento</strong>: buscar → ajustar porção (gramas) → adicionar. O macro é recalculado na hora a partir da tabela por 100 g.</li>
+<li><strong>Por que foto em cada alimento</strong>: reconhecimento visual reduz erro de escolha e é diferencial de usabilidade (77 alimentos, uma foto cada).</li>
+<li><strong>Gasto esportivo</strong>: <code>kcal/min da modalidade × minutos × ajuste de peso/intensidade</code>. Não é prescrição médica — é estimativa por referência (Compendium).</li>
+<li><strong>Regra de conflito de reserva</strong>: duas reservas na mesma quadra e horário são bloqueadas por validação de intervalo. É o requisito mais "de engenharia" que aparece na tela.</li>
+<li><strong>Agenda integrada</strong>: treino planejado + reserva de quadra no mesmo calendário.</li>
+<li><strong>Liga</strong>: ranking por treinos, carga e hidratação; rivais <strong>simulados</strong> (limitação).</li>
+<li><strong>As três contribuições da conclusão</strong> (decore a ordem): integração → assistente explicável → engenharia sem dependências.</li>
+<li><strong>Os 5 trabalhos futuros</strong>, com backend em primeiro lugar.</li>
+<li><strong>Se quiser ler:</strong> <code>docs/ROTEIRO-APRESENTACAO.md</code> §3.3 a §3.5 e §7 (encerramento).</li>
+</ol>
+<hr>
+<h2>5. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"De onde vem a tabela de alimentos?"</td>
+<td>"De tabelas de composição nutricional de referência, com valores por 100 g, e as fotos são reais, uma por alimento. O cálculo da porção é proporcional e imediato."</td>
+</tr>
+<tr>
+<td>"O gasto calórico do esporte é confiável?"</td>
+<td>"É uma estimativa por kcal/min da modalidade ajustada por peso e intensidade, com base no Compendium. Serve para orientar, não é prescrição — está declarado nas limitações."</td>
+</tr>
+<tr>
+<td>"Como impede duas reservas no mesmo horário?"</td>
+<td>"Por validação de intervalo: se o horário cruza uma reserva existente na mesma quadra, o app bloqueia e mostra o conflito. Dá para ver ao vivo na demo."</td>
+</tr>
+<tr>
+<td>"O ranking é justo? Como é calculado?"</td>
+<td>"A liga pontua treinos concluídos, carga acumulada e hidratação no período. Os rivais são simulados — liga entre usuários reais exige backend e está nos trabalhos futuros."</td>
+</tr>
+<tr>
+<td>"Qual é a maior contribuição do trabalho?"</td>
+<td>"A integração: treino, dieta, esporte e competição no mesmo histórico, o que nenhum dos cinco apps comparados faz. As outras duas são o assistente explicável e a engenharia sem dependências."</td>
+</tr>
+<tr>
+<td>"O que vocês fariam diferente se recomeçassem?"</td>
+<td>"Começaríamos pelo modelo de dados (a chave única versionada) antes das telas — ela condicionou tudo. E teríamos testes ponta a ponta desde o segundo ciclo."</td>
+</tr>
+<tr>
+<td>"Por que não um app nativo?"</td>
+<td>"Porque o requisito era funcionar em qualquer navegador, offline e instalável, sem loja e sem build. PWA entrega isso com um único código."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Não faça</h2>
+<ul>
+<li>Não narre cliques ("agora eu vou aqui em…"). Diga o <strong>benefício</strong>: "registrar leva três toques".</li>
+<li>Não esconda que os rivais são simulados.</li>
+<li>Não leia as referências.</li>
+<li><strong>Não termine com "é isso"</strong>. Termine com "Obrigado. Ficamos à disposição para as perguntas."</li>
+<li>Não saia do lugar antes da primeira pergunta da banca.</li>
+</ul>
+<hr>
+<h2>7. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei os sete slides em <strong>3:05</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Ensaei a demo da dieta e do conflito de reserva <strong>com o Gabriel clicando</strong>.</li>
+<li><span class="box">&#9744;</span>Decorei as três contribuições na ordem.</li>
+<li><span class="box">&#9744;</span>Decorei a frase final, palavra por palavra.</li>
+<li><span class="box">&#9744;</span>Sei o que responder se a banca perguntar de fórmula (passo para o Cauã) ou de código (Gabriel).</li>
+<li><span class="box">&#9744;</span>Conferi no sumário (<code>G</code>) que os slides 13–15 e 23–26 estão no meu nome.</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section><section class="pessoa" id="thomas"><p class="kicker">Fala individual</p><h2 class="nome">Thomas Francisco Spitzner</h2><p class="resumo">Coach IA, código agêntico, testes e acessibilidade · 2:55</p><h1 class="doc">Thomas Francisco Spitzner  <small> Coach IA, código agêntico, testes e acessibilidade</small></h1>
+<p><strong>Slides 16, 17, 19 e 20 · 2:55 · você é o dono da IA e da qualidade</strong></p>
+<blockquote><strong>Sua missão:</strong> o Coach é o diferencial do trabalho e a parte que a banca mais vai querer testar. Você precisa saber <strong>por que ele não alucina</strong>, <strong>onde fica a chave</strong> e <strong>como o app prova que funciona</strong> (testes + offline).</blockquote>
+<hr>
+<h2>1. Seu bloco em uma olhada</h2>
+<table><thead><tr>
+<th>Slide</th>
+<th>Título</th>
+<th>Tempo</th>
+<th>O que está na tela</th>
+</tr></thead><tbody>
+<tr>
+<td>16</td>
+<td>Coach IA</td>
+<td>0:50</td>
+<td>dois motores: local e avançado</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Código: IA agêntica</td>
+<td>0:45</td>
+<td>o laço de tool calling com destaque na linha do <code>thought_signature</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Qualidade: testes</td>
+<td>0:40</td>
+<td>113 casos em 13 grupos, todos verdes</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Acessibilidade e PWA</td>
+<td>0:40</td>
+<td>foco visível, offline, instalação</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Roteiro palavra por palavra</h2>
+<h3>Slide 16 — Coach IA (0:50)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"O Coach tem dois motores com a mesma cara. No padrão, ele é <strong>local</strong>: 18 intenções, respostas determinísticas, funciona sem rede e com ações diretas — como iniciar o treino. E, se o usuário quiser respostas abertas para qualquer pergunta, ele conecta a própria chave de um LLM: o app manda um resumo dos dados, o modelo pode consultar <strong>quatro ferramentas</strong> e a resposta vem em <strong>streaming</strong>. Sem servidor no meio."</blockquote>
+<p><strong>Faça:</strong> comece no modo local: pergunte <em>"quanto levantar no supino?"</em> e clique em <strong>Iniciar treino</strong> (mostra a ação direta). Depois troque para a aba <strong>IA avançada</strong> e mostre o cartão de conexão: 5 provedores, chave só no navegador.</p>
+<h3>Slide 17 — Código: IA agêntica (0:45)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Este é o trecho que a banca costuma pedir: o motor da IA avançada. Não é um prompt gigante, é um <strong>laço</strong>. O app manda a conversa com a definição de quatro ferramentas, recebe a resposta em streaming e, quando o modelo pede uma ferramenta, executa no próprio navegador, devolve o resultado em JSON e reenvia — até três rodadas. O modelo só fala de números que existem no histórico."</blockquote>
+<p><strong>Faça:</strong> aponte a linha do <code>extra_content</code> e conte: <em>"o Gemini 3 recusa a segunda rodada se o <code>thought_signature</code> não voltar — foi um bug real, achado em teste"</em>. Cite as quatro ferramentas: consultar dados, buscar exercício, calcular alimento, montar treino.</p>
+<h3>Saída → Gabriel (slide 18)</h3>
+<blockquote>"Só um trecho de código para provar uma afirmação: o app não só registra carga, ele prescreve. <strong>Gabriel</strong>."</blockquote>
+<h3>Slide 19 — Qualidade: testes (0:40)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"A suíte cobre o domínio: <strong>113 casos em 13 grupos</strong>, rodando em menos de 100 milissegundos, com armazenamento isolado para não tocar nos dados do usuário. Isso permite refatorar sem medo."</blockquote>
+<p><strong>Faça:</strong> peça ao Gabriel para abrir <code>tests.html</code> e rodar ao vivo (113 verdes). Cite os grupos mais "de engenharia": progressão de carga, conflito de reserva, migração de dados.</p>
+<h3>Slide 20 — Acessibilidade e PWA (0:40)</h3>
+<p><strong>Fale:</strong></p>
+<blockquote>"Duas preocupações atravessaram o projeto: acessibilidade, com <strong>WCAG 2.1 AA</strong> como referência, e funcionamento <strong>offline</strong>, com service worker. O app instala, abre sem rede e continua registrando treino."</blockquote>
+<p><strong>Faça:</strong> mostre o link <em>"ir para o conteúdo"</em> aparecendo ao apertar <strong>Tab</strong>. Ative o modo offline no DevTools e recarregue. Comente o cuidado com modais: foco preso, <code>ESC</code> fecha, foco volta.</p>
+<hr>
+<h2>3. Sua saída de cena</h2>
+<p>Depois do slide 20: <em>"Fechando os números e o que não fizemos: <strong>Isadora Barbosa</strong>."</em></p>
+<hr>
+<h2>4. O que estudar (na ordem, ~60 min)</h2>
+<ol>
+<li><strong>Dois motores, uma interface.</strong> Local = motor de regras com 18 intenções, determinístico, offline, custo zero, testável. Avançado = LLM real via API, com a chave do próprio usuário.</li>
+<li><strong>Por que o local é o padrão</strong>: responde em menos de 1 segundo, sem rede e sem custo. O avançado é <em>opt-in</em>.</li>
+<li><strong>O que é tool calling (o "laço agêntico")</strong>: o modelo não "sabe" os dados — ele <strong>pede</strong> dados por ferramentas. O app executa, devolve JSON e o modelo responde. É o que impede inventar carga e caloria.</li>
+<li><strong>As 4 ferramentas</strong>: consultar seção dos dados, buscar exercício, calcular alimento (gramas → macros) e montar treino.</li>
+<li><strong><code>thought_signature</code> (o detalhe que impressiona)</strong>: no Gemini 3, o <code>tool_call</code> volta com uma assinatura que <strong>precisa</strong> ser devolvida na rodada seguinte. Sem isso, a API responde 400. Descobrimos em teste e corrigimos guardando o <code>extra_content</code>.</li>
+<li><strong>Privacidade da IA</strong>: a chave fica <strong>só no <code>localStorage</code></strong> do navegador, mascarada na tela e apagável em "Desconectar". No modo local, nada sai do dispositivo; no avançado, só um resumo dos dados vai ao provedor escolhido.</li>
+<li><strong>Fallback</strong>: erro de chave, limite de uso ou falta de rede mostram mensagem clara com "tentar de novo" ou "responder no modo local".</li>
+<li><strong>Testes</strong>: 113 casos, 13 grupos, menos de 100 ms, em chave de storage isolada (<code>herafit.tests.v1</code>). Não há teste de UI automatizado — está nas limitações.</li>
+<li><strong>Acessibilidade</strong>: link de salto, foco visível, contraste, armadilha de foco em modais, <code>aria</code> nos componentes. <strong>PWA</strong>: manifest, service worker, cache dos arquivos essenciais.</li>
+<li><strong>Se quiser ler:</strong> <code>js/ai.js</code> (linhas 534–621) e <code>docs/PLANO-DE-TESTES.md</code>.</li>
+</ol>
+<hr>
+<h2>5. Perguntas que você responde</h2>
+<table><thead><tr>
+<th>Pergunta</th>
+<th>Sua resposta em 2 frases</th>
+</tr></thead><tbody>
+<tr>
+<td>"A IA usa ChatGPT?"</td>
+<td>"Usa um LLM real, mas de forma opcional: o usuário conecta a própria chave de cinco provedores possíveis — Gemini, Groq, OpenRouter, OpenAI ou endpoint compatível. O modo padrão é local e não usa API nenhuma."</td>
+</tr>
+<tr>
+<td>"Como evitam que a IA invente números?"</td>
+<td>"Ela não recebe os dados prontos para "lembrar": só um resumo, e o detalhe vem por quatro ferramentas que consultam o próprio estado. Sem ferramenta, não há número."</td>
+</tr>
+<tr>
+<td>"Onde fica a chave? É seguro?"</td>
+<td>"No <code>localStorage</code> do próprio usuário, mascarada na tela, apagável com um clique — e não existe backend nosso para vazar. É o padrão <em>bring your own key</em>: o usuário controla custo e acesso."</td>
+</tr>
+<tr>
+<td>"E se a internet cair ou a chave estourar o limite?"</td>
+<td>"O app mostra uma mensagem clara com duas saídas: tentar de novo ou responder no modo local. Ele nunca fica sem assistente."</td>
+</tr>
+<tr>
+<td>"O que é o thought_signature?"</td>
+<td>"É um campo que o Gemini 3 devolve junto do pedido de ferramenta e exige de volta na rodada seguinte. Sem ele a API recusa a continuação — descobrimos em teste e passamos a preservar o <code>extra_content</code>."</td>
+</tr>
+<tr>
+<td>"113 testes cobrem o quê?"</td>
+<td>"O domínio: metabolismo, dieta, sessão de treino, progressão, plano, liga, esportes, quadras, Coach (local e LLM), fotos, CSV, backup e migração. A UI é validada por roteiro, não por teste automatizado."</td>
+</tr>
+<tr>
+<td>"O app funciona offline de verdade?"</td>
+<td>"Sim: o service worker guarda os arquivos essenciais e o app abre e registra treino sem rede. A IA avançada é a única parte que exige conexão."</td>
+</tr>
+<tr>
+<td>"Acessibilidade foi só contraste?"</td>
+<td>"Não: link de salto, foco visível, navegação por teclado, armadilha de foco nos modais, <code>aria</code> e respeito a <code>prefers-reduced-motion</code>. A referência é WCAG 2.1 AA."</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. Não faça</h2>
+<ul>
+<li>Não diga "a IA responde qualquer coisa" — ela responde sobre treino, dieta, esporte e recuperação, com os dados do usuário.</li>
+<li>Não diga "GPT" se for Gemini (e vice-versa): diga "LLM" ou "o provedor escolhido".</li>
+<li>Não prometa IA sem chave nem sem rede. Hoje ela depende de conexão e de credencial.</li>
+<li>Não chame os 113 testes de "testes de tela". São de domínio.</li>
+</ul>
+<hr>
+<h2>7. Checklist do ensaio</h2>
+<ul class="check">
+<li><span class="box">&#9744;</span>Falei os quatro slides em <strong>2:55</strong> ou menos.</li>
+<li><span class="box">&#9744;</span>Ensaei a demo do Coach <strong>com o Gabriel</strong> (pergunta local → ação "Iniciar treino" → aba avançada).</li>
+<li><span class="box">&#9744;</span>Sei explicar tool calling em 2 frases, sem jargão.</li>
+<li><span class="box">&#9744;</span>Sei contar a história do <code>thought_signature</code> como um achado, não como um erro.</li>
+<li><span class="box">&#9744;</span>Decorei que a chave fica no navegador do usuário e que 5 provedores são suportados.</li>
+<li><span class="box">&#9744;</span>Sei as duas frases de passagem (para o Gabriel e para a Isadora Barbosa).</li>
+</ul>
+<p class="back"><a href="#topo">&uarr; voltar ao topo</a></p></section>
+  <footer>HeraFit · TCC 2026 · gerado de docs/falas/</footer>
+</div>
+</body>
+</html>

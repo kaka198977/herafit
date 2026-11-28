@@ -1,0 +1,11 @@
+# Pacotes e exports locais (não vão para o repositório nem para o GitHub Pages)
+HeraFit-apresentacao.pdf
+herafit-site.zip
+herafit-publicar.zip
+
+# Ferramentas e temporários
+tmp/
+.tools/
+*.log
+Thumbs.db
+desktop.ini

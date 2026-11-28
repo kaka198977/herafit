@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeraFit — abrindo o app</title>
+  <meta name="theme-color" content="#080c11">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/brand/herafit-mark.svg">
+  <script>
+    /* Página 404 do GitHub Pages: qualquer caminho errado volta para a raiz do site. */
+    (function () {
+      var base = location.pathname.replace(/[^/]*$/, "");
+      location.replace(base);
+    })();
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; gap: 18px;
+      background: radial-gradient(circle at 50% 0%, #14212e 0%, #080c11 60%);
+      color: #e8f0f7; font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      text-align: center; padding: 24px;
+    }
+    img { width: 56px; height: 56px; }
+    a { color: #1fe08a; }
+  </style>
+</head>
+<body>
+  <img src="assets/brand/herafit-mark.svg" alt="HeraFit">
+  <p>Esta página não existe. Abrindo o HeraFit…</p>
+  <p><a id="voltar" href="./">Abrir o app</a></p>
+  <script>
+    document.getElementById("voltar").href = location.pathname.replace(/[^/]*$/, "");
+  </script>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeraFit — Apresentação de TCC</title>
+<meta name="description" content="Slides da defesa do TCC do HeraFit: plataforma web integrada de treinos, nutrição, esportes e competição.">
+<style>
+  :root{
+    --bg:#070b10; --bg2:#0b1118; --panel:#0e1621; --panel2:#121c28;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --text:#e9f0f8; --muted:#93a3b5; --dim:#5f7083;
+    --lime:#c9f538; --lime-soft:rgba(201,245,56,.12);
+    --blue:#38bdf8; --violet:#a78bfa; --pink:#f472b6; --amber:#fbbf24; --green:#34d399; --red:#f87171; --cyan:#22d3ee; --orange:#fb923c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 700px at 12% -10%, rgba(201,245,56,.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(56,189,248,.10), transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  /* ---------- palco ---------- */
+  #deck{position:fixed;inset:0}
+  .slide{
+    position:absolute;left:50%;top:50%;width:1280px;height:720px;display:none;flex-direction:column;
+    padding:48px 60px 44px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0)),rgba(9,14,20,.72);
+    border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  }
+  .slide.active{display:flex;animation:in .38s cubic-bezier(.22,.61,.36,1)}
+  @keyframes in{from{opacity:0;transform:translate(-50%,-50%) scale(var(--s,1)) translateY(16px)}to{opacity:1;transform:translate(-50%,-50%) scale(var(--s,1)) translateY(0)}}
+  .slide::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--lime),transparent 60%);opacity:.7}
+
+  /* ---------- cabeçalho do slide ---------- */
+  .kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--lime);border-radius:2px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+  h1 small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.45}
+  .body{flex:1;min-height:0;margin-top:22px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-top:14px}
+  .foot b{color:var(--muted);font-weight:700}
+
+  /* ---------- componentes ---------- */
+  .grid{display:grid;gap:14px}
+  .c2{grid-template-columns:1fr 1fr}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c4{grid-template-columns:repeat(4,1fr)}
+  .c5{grid-template-columns:repeat(5,1fr)}
+  .card{background:linear-gradient(165deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;position:relative}
+  .card h3{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .card p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .card .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--lime-soft);color:var(--lime);margin-bottom:10px;font-weight:900;font-size:15px}
+  .card.tint{border-color:rgba(201,245,56,.22);background:linear-gradient(165deg,rgba(201,245,56,.08),rgba(201,245,56,.02))}
+  .stat{background:linear-gradient(165deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat b{display:block;font-size:34px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:8px;font-weight:600;letter-spacing:.02em}
+  ul.clean{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  ul.clean li{display:block;position:relative;padding-left:18px;font-size:15px;line-height:1.45;color:#d7e3ef}
+  ul.clean li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--lime)}
+  ul.clean li b{color:#fff}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--lime-soft);color:var(--lime);border:1px solid rgba(201,245,56,.22)}
+  .pill.mute{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--line)}
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap}
+  .quote{border-left:3px solid var(--lime);padding:14px 18px;background:rgba(201,245,56,.05);border-radius:0 14px 14px 0;font-size:17px;line-height:1.5}
+  .quote b{color:var(--lime)}
+  table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:800;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+  table.tbl td{padding:10px;border-bottom:1px solid rgba(255,255,255,.05);color:#d7e3ef}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.y{color:var(--lime);font-weight:800;text-align:center}
+  table.tbl td.n{color:var(--dim);text-align:center}
+  table.tbl td.p{color:var(--amber);text-align:center;font-weight:700}
+  table.tbl tr.me td{background:rgba(201,245,56,.06)}
+  table.tbl tr.me td:first-child{font-weight:800;color:#fff}
+  .shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0a1017;box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;min-height:0}
+  .shot img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+  .split .shot img{height:392px;aspect-ratio:auto}
+  .shot.compact img{height:268px;aspect-ratio:auto;object-position:top center}
+  .shot figcaption{font-size:11.5px;color:var(--muted);padding:7px 10px;border-top:1px solid var(--line);letter-spacing:.02em}
+.shot.code img{height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b1210}
+.codebox{background:linear-gradient(180deg,#0f161a,#0a1114);border:1px solid var(--line2);border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13.5px;overflow:hidden}
+.codebox .ln{display:flex;line-height:1.6;white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Cascadia Mono",monospace}
+.codebox .n{flex:0 0 3em;width:3em;text-align:right;margin-right:16px;color:#3d5049;user-select:none}
+.codebox .c{white-space:pre}
+.codebox .c-k{color:#8ab4f8}
+.codebox .c-s{color:#a8d08d}
+.codebox .c-n{color:#f2b36b}
+.codebox .c-f{color:#97c562}
+.codebox .c-cm{color:#5f7a6a;font-style:italic}
+.codebox .c-ap{color:#7fd4e8}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .layer{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:linear-gradient(90deg,rgba(255,255,255,.045),transparent)}
+  .layer b{font-size:15px;min-width:96px}
+  .layer span{font-size:13px;color:var(--muted);line-height:1.4}
+  .layer .tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--lime);background:rgba(201,245,56,.1);border:1px solid rgba(201,245,56,.2);padding:3px 8px;border-radius:7px;white-space:nowrap}
+  .arrowdown{text-align:center;color:var(--dim);font-size:14px;line-height:1}
+  .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--lime-soft);color:var(--lime);font-size:13px;font-weight:900;flex:none}
+  .kpi{display:flex;align-items:baseline;gap:8px}
+  .kpi u{text-decoration:none;font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .kpi em{font-style:normal;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* capa */
+  .cover{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;height:100%;align-items:center}
+  .cover .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .cover .brand img{width:54px;height:54px;border-radius:15px}
+  .cover .brand div b{display:block;font-size:20px;letter-spacing:-.01em}
+  .cover .brand div span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .cover h1{font-size:74px;line-height:.95;letter-spacing:-.045em;margin:0 0 16px}
+  .cover h1 em{font-style:normal;color:var(--lime)}
+  .cover p.lead{font-size:17px;line-height:1.55;color:#c7d4e2;margin:0 0 24px;max-width:46ch}
+  .cover .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:12.5px;color:var(--muted)}
+  .cover .meta b{display:block;color:#e9f0f8;font-size:13.5px;margin-top:2px}
+  .cover .team{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
+  .cover .team span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px}
+  .cover .team ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:12.5px;color:#dfe8f4}
+  .cover .team li{display:flex;gap:7px;align-items:baseline;line-height:1.35}
+  .cover .team li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);flex:none;transform:translateY(-2px)}
+  .cover .logo-word{display:block;width:176px;height:auto;margin:0 0 16px}
+  .cover .art{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);height:100%;min-height:440px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .cover .art img{width:100%;height:100%;object-fit:cover}
+  .cover .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,16,.05),rgba(7,11,16,.85))}
+  .cover .art .badges{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+
+  /* HUD */
+  .progress{position:fixed;left:0;top:0;height:3px;background:var(--lime);width:0;z-index:60;transition:width .25s ease;box-shadow:0 0 18px rgba(201,245,56,.5)}
+  .hud{position:fixed;top:14px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;z-index:50;pointer-events:none}
+  .hud > *{pointer-events:auto}
+  .hud-brand{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#dfe9f4;text-decoration:none;background:rgba(10,16,23,.6);border:1px solid var(--line);padding:7px 12px 7px 8px;border-radius:999px;backdrop-filter:blur(8px)}
+  .hud-brand img{width:22px;height:22px;border-radius:7px}
+  .hud-brand span{color:var(--dim);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+  .hud-right{display:flex;gap:7px;align-items:center}
+  .hud button{font:inherit;font-size:11.5px;font-weight:700;color:#cfdbe8;background:rgba(10,16,23,.6);border:1px solid var(--line);padding:7px 11px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:.15s}
+  .hud button:hover{color:#0a1017;background:var(--lime);border-color:var(--lime)}
+  .hud .clock{font-variant-numeric:tabular-nums;font-size:12px;font-weight:800;color:var(--lime);background:rgba(201,245,56,.1);border:1px solid rgba(201,245,56,.24);padding:7px 11px;border-radius:999px}
+  .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:50;background:rgba(10,16,23,.72);border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+  .nav button{width:34px;height:30px;border-radius:999px;border:0;background:transparent;color:#cfdbe8;cursor:pointer;font-size:15px;line-height:1}
+  .nav button:hover{background:rgba(255,255,255,.08)}
+  .nav span{font-size:12px;font-weight:800;color:var(--muted);padding:0 8px;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+
+  /* roteiro / notas */
+  #notes{position:fixed;right:0;top:0;bottom:0;width:390px;background:rgba(8,13,19,.96);border-left:1px solid var(--line);z-index:70;padding:64px 22px 22px;overflow:auto;backdrop-filter:blur(10px)}
+  #notes h4{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:800}
+  #notes h3{margin:0 0 14px;font-size:17px;line-height:1.3}
+  #notes .t{font-size:11.5px;color:var(--dim);margin:-8px 0 14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  #notes p{font-size:14px;line-height:1.62;color:#cfdbe8;margin:0 0 12px}
+  #notes .say{border-left:2px solid var(--lime);padding-left:12px;color:#e9f0f8;font-size:14px;line-height:1.6;margin:0 0 14px}
+  #notes ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;line-height:1.6;color:#c7d4e2}
+  #notes .close{position:absolute;top:14px;right:16px}
+
+  /* sumário */
+  #sum{position:fixed;inset:0;background:rgba(4,7,11,.92);z-index:80;padding:70px 8vw;overflow:auto;backdrop-filter:blur(6px)}
+#sum h2{font-size:26px;margin:0 0 18px}
+
+/* QR da plateia */
+#qr{position:fixed;inset:0;background:rgba(4,7,11,.94);z-index:85;display:grid;place-items:center;padding:4vh 4vw;backdrop-filter:blur(6px)}
+#qr[hidden]{display:none}
+.qr-box{width:min(1000px,94vw);background:linear-gradient(165deg,#111a23,#0a1017);border:1px solid var(--line2);border-radius:24px;padding:26px 30px 30px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.qr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.qr-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:800}
+.qr-head h3{margin:0;font-size:32px;letter-spacing:-.03em}
+.qr-x{background:transparent;border:1px solid var(--line2);color:var(--muted);width:38px;height:38px;border-radius:12px;font-size:20px;line-height:1;cursor:pointer}
+.qr-x:hover{color:#fff;border-color:var(--lime)}
+.qr-body{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.qr-slot{background:#fff;border-radius:16px;padding:14px;width:300px;height:300px;display:grid;place-items:center}
+.qr-slot svg{width:100%;height:100%;display:block}
+.qr-info .qr-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#e9f0f8;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin:0 0 14px;word-break:break-all}
+.qr-info ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);line-height:1.5}
+.qr-info li::marker{color:var(--lime)}
+.qr-info b{color:#e9f0f8}
+.qr-warn{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#ffd28a;background:rgba(245,181,68,.1);border:1px solid rgba(245,181,68,.35);border-radius:10px;padding:10px 12px}
+@media (max-width:820px){
+  .qr-body{grid-template-columns:1fr}
+  .qr-slot{width:230px;height:230px;margin:0 auto}
+}
+  #sum ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(15,auto);gap:6px 26px}
+  #sum li button{width:100%;text-align:left;display:flex;gap:12px;align-items:baseline;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 12px;color:#d7e3ef;font:inherit;font-size:14.5px;cursor:pointer}
+  #sum li button:hover{border-color:var(--line2);background:rgba(255,255,255,.04)}
+  #sum li .i{font-size:11.5px;color:var(--lime);font-weight:900;min-width:26px;font-variant-numeric:tabular-nums}
+  #sum li .tm{margin-left:auto;font-size:11px;color:var(--dim);font-weight:700}
+#sum li .who{margin-left:auto;color:var(--lime);opacity:.9;white-space:nowrap;letter-spacing:0}
+
+  .hint{position:fixed;bottom:16px;right:18px;font-size:11px;color:#4d5d6e;z-index:40;letter-spacing:.02em}
+  .hint kbd{font-family:inherit;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:10.5px}
+
+  /* roteiro aberto: o slide se reacomoda no espaço restante */
+  body.with-notes .slide{left:calc(50% - 195px)}
+  body.with-notes .hud{right:410px}
+  body.with-notes .hint{display:none}
+
+  @media (max-width:900px){
+    .hud-brand span,.hud .hide-sm{display:none}
+    #sum ol{grid-template-columns:1fr}
+    #notes{width:100%}
+  }
+  @media print{
+    html,body{background:#fff;overflow:visible}
+    .hud,.nav,.progress,#notes,#sum,.hint{display:none!important}
+    #deck{position:static;display:block}
+    .slide{display:flex!important;position:static;left:auto;top:auto;transform:none!important;opacity:1!important;animation:none!important;width:1280px;height:720px;margin:0;border-radius:0;break-after:page;page-break-after:always;background:#0b1118}
+    .slide .reveal,.slide [data-anim]{opacity:1!important;transform:none!important;animation:none!important}
+    @page{size:1280px 720px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="hud">
+  <a class="hud-brand" href="#1"><img src="assets/brand/herafit-mark.svg" alt=""><span>Defesa de TCC</span></a>
+  <div class="hud-right">
+    <span class="clock" id="clock" title="Tempo de apresentação (clique para zerar)">00:00</span>
+    <button id="btnShort" title="Oculta os slides opcionais e os de backup (T)">Versão enxuta</button>
+    <button id="btnQR" title="Mostra o QR code para a plateia entrar (Q)">QR <b>Q</b></button>
+    <button id="btnNotes">Roteiro <b>N</b></button>
+    <button id="btnSum" class="hide-sm">Sumário <b>G</b></button>
+    <button id="btnPrint" class="hide-sm">PDF <b>P</b></button>
+    <button id="btnFull">Tela cheia <b>F</b></button>
+  </div>
+</header>
+
+<main id="deck"></main>
+
+<div class="nav">
+  <button id="prev" aria-label="Slide anterior">←</button>
+  <span id="counter">1 / 24</span>
+  <button id="next" aria-label="Próximo slide">→</button>
+</div>
+
+<aside id="notes" hidden aria-live="polite">
+  <button class="hud-brand close" id="notesClose" style="position:absolute;top:14px;right:16px">Fechar</button>
+  <h4>Roteiro do slide</h4>
+  <h3 id="notesTitle"></h3>
+  <p class="t" id="notesTime"></p>
+  <div id="notesBody"></div>
+</aside>
+
+<div id="sum" hidden>
+  <h2>Sumário da apresentação</h2>
+  <ol id="sumList"></ol>
+</div>
+
+<div id="qr" hidden>
+  <div class="qr-box">
+    <div class="qr-head">
+      <div>
+        <p class="qr-kicker">Ao vivo · participe</p>
+        <h3>Entre pela plateia</h3>
+      </div>
+      <button id="qrClose" class="qr-x" aria-label="Fechar">×</button>
+    </div>
+    <div class="qr-body">
+      <div class="qr-slot" id="qrSlot" aria-live="polite"></div>
+      <div class="qr-info">
+        <p class="qr-url" id="qrUrl">—</p>
+        <ul>
+          <li><b>Versão da plateia:</b> dados de exemplo e nada é salvo — recarregou, volta ao início.</li>
+          <li>Treino, dieta, liga e esportes já preenchidos — e o <b>Coach com IA</b> liberado.</li>
+          <li>Cada pessoa mexe no próprio celular; ninguém vê os dados do outro.</li>
+        </ul>
+        <p class="qr-warn" id="qrWarn" hidden></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>N</kbd> roteiro · <kbd>G</kbd> sumário · <kbd>T</kbd> versão enxuta · <kbd>Q</kbd> QR da plateia · <kbd>F</kbd> tela cheia · <kbd>P</kbd> PDF</div>
+
+<script src="js/qrcode.js"></script>
+<script>
+/* ============================================================
+   Conteúdo dos slides. Edite aqui: title, time, notes e html.
+   ============================================================ */
+const SLIDES = [
+{
+  title: "Capa",
+  time: "0:20",
+  fala: "Ana",
+  notes: `<p class="say">“Boa tarde. Meu nome é Ana Vitória e este é o HeraFit — uma plataforma web que integra treino de força, nutrição, esporte e competição em um único lugar, funcionando offline e sem enviar nenhum dado do usuário para fora do dispositivo. Somos seis: eu, Cauã, Gabriel, Isadora Barbosa, Isadora Rodrigues e Thomas.”</p>
+  <ul><li>Cumprimente a banca, diga o nome e o título do trabalho.</li><li>Uma frase só sobre o que é o produto — não leia o slide.</li><li>Respire: este slide serve para você se situar.</li></ul>`,
+  html: `
+  <div class="cover">
+    <div>
+      <div class="brand">
+        <img src="assets/brand/herafit-mark.svg" alt="Marca HeraFit">
+        <div><b>HeraFit</b><span>Treinos · Dietas · Esportes · Liga</span></div>
+      </div>
+      <h1>Hera<em>Fit</em></h1>
+      <p class="lead">Plataforma web integrada de treinos, nutrição, esportes e competição — offline, acessível e com os dados sob controle do usuário.</p>
+      <div class="meta">
+        <div>Orientador(a)<b>—</b></div>
+        <div>Curso<b>—</b></div>
+        <div>Instituição<b>—</b></div>
+        <div>Ano<b>2026</b></div>
+      </div>
+      <div class="team">
+        <span>Integrantes</span>
+        <ul>
+          <li>Ana Vitória Maria da Costa</li>
+          <li>Cauã Roberto Maciel</li>
+          <li>Gabriel Kaique Correia da Luz</li>
+          <li>Isadora Barbosa</li>
+          <li>Isadora Rodrigues de Lima</li>
+          <li>Thomas Francisco Spitzner</li>
+        </ul>
+      </div>
+    </div>
+    <div class="art">
+      <img src="assets/img/hero-gym.jpg" alt="Academia com pessoas treinando">
+      <div class="badges">
+        <span class="pill">11 telas</span>
+        <span class="pill">113 testes</span>
+        <span class="pill mute">0 dependências</span>
+      </div>
+    </div>
+  </div>`
+},
+{
+  title: "Roteiro da apresentação",
+  optional: true,
+  time: "0:30",
+  fala: "Ana",
+  notes: `<p class="say">“A apresentação tem seis blocos: problema, fundamentação, solução, demonstração, resultados e conclusão. A demonstração é o centro — o resto existe para justificar as decisões que vocês vão ver na tela.”</p>
+  <ul><li>Diga o tempo total (17 min) e que haverá demonstração ao vivo.</li><li>Se a banca tiver tempo curto, avise: “posso pular a fundamentação e ir direto para a demo”.</li><li>Não leia os seis blocos: aponte com a mão.</li></ul>`,
+  html: `
+  <div class="kicker">Agenda</div>
+  <h1>O caminho da apresentação<small>17 minutos · demonstração ao vivo no centro</small></h1>
+  <div class="body">
+    <div class="grid c3">
+      <div class="card"><div class="ico">01</div><h3>Problema e contexto</h3><p>Fragmentação do acompanhamento e baixa adesão. Pergunta de pesquisa.</p></div>
+      <div class="card"><div class="ico">02</div><h3>Fundamentação e método</h3><p>Base fisiológica, referências técnicas e Design Science Research.</p></div>
+      <div class="card"><div class="ico">03</div><h3>Requisitos e arquitetura</h3><p>36 requisitos funcionais, 18 não funcionais e camadas do sistema.</p></div>
+      <div class="card tint"><div class="ico">04</div><h3>Demonstração</h3><p>Treino, dieta, esportes, liga e Coach IA — com dados reais do app.</p></div>
+      <div class="card"><div class="ico">05</div><h3>Qualidade e resultados</h3><p>113 testes automatizados, acessibilidade, PWA e números do projeto.</p></div>
+      <div class="card"><div class="ico">06</div><h3>Limitações e conclusão</h3><p>O que não foi feito, o que vem depois e as contribuições.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>02</b></div>`
+},
+{
+  title: "Problema",
+  time: "1:00",
+  fala: "Ana",
+  notes: `<p class="say">“Quem treina hoje precisa de três ou quatro aplicativos: um para a ficha, um para a dieta, um para o esporte — e nenhum para a motivação. O resultado é um histórico picado, que não conversa entre si, e a adesão cai justamente quando o retorno visual desaparece.”</p>
+  <ul><li>Mostre os quatro cartões da esquerda com a mão: “um app para cada coisa”.</li><li>Explique a consequência: sem visão integrada, o usuário não vê progresso e abandona.</li><li>Termine lendo a pergunta de pesquisa — ela guia todo o resto.</li></ul>`,
+  html: `
+  <div class="kicker">Contexto e problema</div>
+  <h1>O acompanhamento do treino está fragmentado<small>Cada objetivo vive em um aplicativo diferente — e nenhum deles conversa com o outro</small></h1>
+  <div class="body">
+    <div class="split">
+      <div class="grid c2">
+        <div class="card"><h3>Ficha de treino</h3><p>Séries, cargas e progressão em um app.</p></div>
+        <div class="card"><h3>Dieta e macros</h3><p>Calorias e alimentos em outro.</p></div>
+        <div class="card"><h3>Esporte e quadra</h3><p>Agenda, reserva e gasto calórico em um terceiro.</p></div>
+        <div class="card"><h3>Motivação</h3><p>Competição e constância: em lugar nenhum.</p></div>
+      </div>
+      <div class="stack">
+        <div class="quote">Como integrar <b>treino, nutrição, esporte e competição</b> em uma única aplicação web, com o dado do usuário sob seu controle e funcionamento <b>offline</b>?</div>
+        <ul class="clean">
+          <li>Histórico picado: o esforço de hoje não aparece no gráfico de amanhã.</li>
+          <li>Dependência de conta, assinatura e conexão para tarefas simples.</li>
+          <li>Dado pessoal de saúde armazenado em servidores de terceiros.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>03</b></div>`
+},
+{
+  title: "Trabalhos relacionados",
+  optional: true,
+  time: "0:50",
+  fala: "Ana",
+  notes: `<p class="say">“Comparei cinco aplicativos de referência. Nenhum cobre as quatro frentes ao mesmo tempo — e nenhum combina isso com funcionamento offline e ausência de cadastro. A lacuna não é fazer melhor cada função isolada: é fazer tudo conversar.”</p>
+  <ul><li>Não fale mal dos concorrentes: são referências de mercado, não adversários.</li><li>Destaque a linha do HeraFit em verde.</li><li>Se perguntarem da metodologia da comparação: “análise de recursos públicos divulgados, em novembro de 2026”.</li></ul>`,
+  html: `
+  <div class="kicker">Trabalhos relacionados</div>
+  <h1>O que já existe — e onde está a lacuna<small>Análise de recursos públicos dos aplicativos de referência (nov/2026)</small></h1>
+  <div class="body">
+    <table class="tbl">
+      <tr><th>Aplicação</th><th>Treino de força</th><th>Nutrição</th><th>Esporte / quadra</th><th>Competição</th><th>Offline</th><th>Sem conta</th></tr>
+      <tr><td>Smart Fit</td><td class="y">✓</td><td class="n">—</td><td class="p">parcial</td><td class="p">parcial</td><td class="p">parcial</td><td class="n">—</td></tr>
+      <tr><td>MyFitnessPal</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Strava</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="p">parcial</td><td class="n">—</td></tr>
+      <tr><td>Nike Training Club</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">parcial</td><td class="n">—</td></tr>
+      <tr><td>Hevy</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="p">parcial</td><td class="y">✓</td><td class="p">parcial</td></tr>
+      <tr class="me"><td>HeraFit</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    </table>
+    <p class="small muted">✓ atende · parcial: atende com limitações · — não atende. A comparação mede <b>integração</b>, não profundidade de cada função.</p>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>04</b></div>`
+},
+{
+  title: "Objetivos",
+  time: "0:50",
+  fala: "Ana",
+  notes: `<p class="say">“O objetivo geral é construir e avaliar esse artefato. Os específicos são os seis passos mensuráveis que vocês vão verificar slide a slide: requisitos, modelo de domínio, seis módulos, recomendações locais, offline e acessibilidade, e validação automatizada.”</p>
+  <ul><li>Leia o objetivo geral inteiro: ele é a espinha dorsal do trabalho.</li><li>Nos específicos, use verbos no infinitivo — cada um vira uma seção do TCC.</li><li>Se a banca perguntar “o que é avaliar?”: 113 testes automatizados + roteiro de validação documentado.</li></ul>`,
+  html: `
+  <div class="kicker">Objetivos</div>
+  <h1>O que o trabalho se propôs a fazer</h1>
+  <div class="body">
+    <div class="card tint" style="padding:20px 22px">
+      <h3 style="color:var(--lime);margin-bottom:8px">Objetivo geral</h3>
+      <p style="font-size:16.5px;color:#e3edf7;line-height:1.5">Desenvolver e avaliar uma aplicação web que integre treino de força, nutrição, prática esportiva e competição, operando offline e mantendo os dados do usuário no próprio dispositivo.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card"><h3><span class="num">1</span> Levantar requisitos</h3><p>36 RF e 18 RNF rastreáveis, com matriz requisito → código → teste.</p></div>
+      <div class="card"><h3><span class="num">2</span> Modelar o domínio</h3><p>Entidades de treino, nutrição, esporte, liga e perfil em uma única estrutura persistida.</p></div>
+      <div class="card"><h3><span class="num">3</span> Implementar 6 módulos</h3><p>Treinos, dietas, esportes/quadras, liga, progresso e assistente.</p></div>
+      <div class="card"><h3><span class="num">4</span> Criar recomendações</h3><p>Coach determinístico que responde com os dados do próprio usuário.</p></div>
+      <div class="card"><h3><span class="num">5</span> Garantir acesso e offline</h3><p>WCAG 2.1 AA como referência e PWA instalável com cache local.</p></div>
+      <div class="card"><h3><span class="num">6</span> Validar</h3><p>113 testes automatizados do domínio + roteiro de validação das telas.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>05</b></div>`
+},
+{
+  title: "Fundamentação teórica",
+  time: "1:00",
+  fala: "Cauã",
+  notes: `<p class="say">“Cada regra do app tem uma fonte. As cargas seguem sobrecarga progressiva; o gasto energético usa Mifflin-St Jeor para a taxa metabólica e o Compendium para o custo das atividades; a estimativa de força máxima usa Epley. Do lado da computação, PWA, WCAG e engenharia de software orientam a construção.”</p>
+  <ul><li>Não leia autor por autor: agrupe em “fisiologia” e “computação”.</li><li>Diga qual fórmula está implementada e onde (Store).</li><li>Se pedirem: “as três fórmulas estão cobertas por testes com valores conhecidos”.</li></ul>`,
+  html: `
+  <div class="kicker">Fundamentação teórica</div>
+  <h1>Toda regra do app tem uma fonte<small>Fisiologia do exercício de um lado; engenharia de software e padrões web do outro</small></h1>
+  <div class="body">
+    <div class="grid c3">
+      <div class="card"><h3>Sobrecarga progressiva</h3><p>Fleck &amp; Kraemer (2017). Aumento de carga só após completar todas as séries do exercício.</p></div>
+      <div class="card"><h3>Gasto energético</h3><p>Mifflin &amp; St Jeor (1990) para TMB/TDEE. kcal/min por modalidade com base no Compendium (Ainsworth et al., 2011), ajustado por peso e intensidade.</p></div>
+      <div class="card"><h3>Força máxima estimada</h3><p>Epley (1985): 1RM = carga × (1 + reps/30). Usada nos recordes do app.</p></div>
+      <div class="card"><h3>Gamificação</h3><p>Ryan &amp; Deci (2000): autonomia, competência e vínculo sustentam a motivação.</p></div>
+      <div class="card"><h3>PWA e offline</h3><p>W3C Service Workers (2019) e Web App Manifest: cache, instalação e uso sem rede.</p></div>
+      <div class="card"><h3>Acessibilidade</h3><p>WCAG 2.1 nível AA (W3C, 2018): contraste, foco, rótulos e redução de movimento.</p></div>
+    </div>
+    <p class="small muted" style="margin:0">Engenharia: processo incremental com prototipação (Pressman &amp; Maxim, 2021) e <i>Design Science Research</i> (Hevner et al., 2004); normas ABNT NBR 14724, 6023 e 10520 para o texto do TCC.</p>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>06</b></div>`
+},
+{
+  title: "Metodologia",
+  time: "0:40",
+  fala: "Cauã",
+  notes: `<p class="say">“A pesquisa é aplicada, de abordagem qualitativa, com objetivo exploratório e procedimento de pesquisa-ação: cada ciclo de Design Science gerou um protótipo, que foi avaliado e virou requisito do ciclo seguinte.”</p>
+  <ul><li>Explique o ciclo em 20 segundos, sem decorar as seis caixas.</li><li>Deixe claro que houve três ciclos: v1 estruturada, v2 integração, v3 qualidade/IA/fotos.</li><li>Se perguntarem de validação com usuários: está nas limitações — a validação foi técnica.</li></ul>`,
+  html: `
+  <div class="kicker">Metodologia</div>
+  <h1>Design Science Research aplicada ao produto<small>Três ciclos de construção → avaliação → refinamento</small></h1>
+  <div class="body">
+    <div class="grid c3" style="gap:10px">
+      <div class="layer"><b style="min-width:0">1. Problema</b><span>Fragmentação e adesão</span></div>
+      <div class="layer"><b style="min-width:0">2. Objetivos</b><span>Requisitos e metas</span></div>
+      <div class="layer"><b style="min-width:0">3. Design</b><span>Modelo + implementação</span></div>
+      <div class="layer"><b style="min-width:0">4. Demonstração</b><span>Uso no navegador</span></div>
+      <div class="layer"><b style="min-width:0">5. Avaliação</b><span>Testes + checklist</span></div>
+      <div class="layer"><b style="min-width:0">6. Comunicação</b><span>Docs e defesa</span></div>
+    </div>
+    <div class="grid c4" style="margin-top:6px">
+      <div class="card"><h3>Natureza</h3><p>Aplicada — resolve um problema real com artefato de software.</p></div>
+      <div class="card"><h3>Abordagem</h3><p>Qualitativa — análise de requisitos e validação por comportamento.</p></div>
+      <div class="card"><h3>Objetivo</h3><p>Exploratório e descritivo.</p></div>
+      <div class="card"><h3>Procedimento</h3><p>Pesquisa-ação com prototipação incremental.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>07</b></div>`
+},
+{
+  title: "Requisitos",
+  time: "0:40",
+  fala: "Cauã",
+  notes: `<p class="say">“São 54 requisitos rastreáveis: 36 funcionais e 18 não funcionais. Cada requisito aponta para o arquivo que o implementa, para o teste que o cobre e, quando existe, para a captura de tela que comprova.”</p>
+  <ul><li>Destaque os três requisitos mais difíceis — eles mostram engenharia, não só tela.</li><li>“Progressão segura” é o melhor exemplo de regra de negócio.</li><li>Se a banca pedir a matriz, ela está em <span class="mono">docs/REQUISITOS.md</span>.</li></ul>`,
+  html: `
+  <div class="kicker">Requisitos</div>
+  <h1>54 requisitos rastreáveis<small>Do documento ao código e ao teste — nada fica “no ar”</small></h1>
+  <div class="body">
+    <div class="grid c4">
+      <div class="stat"><b>36</b><span>Requisitos funcionais</span></div>
+      <div class="stat"><b>18</b><span>Requisitos não funcionais</span></div>
+      <div class="stat"><b>54</b><span>Total rastreado</span></div>
+      <div class="stat"><b>113</b><span>Testes automatizados</span></div>
+    </div>
+    <div class="grid c3">
+      <div class="card"><h3>Progressão segura</h3><p>Só sobe carga quando o usuário completa todas as séries — regra de segurança, não atalho.</p></div>
+      <div class="card"><h3>Conflito de reserva</h3><p>Duas reservas na mesma quadra e horário são bloqueadas por validação de intervalo.</p></div>
+      <div class="card"><h3>Assistente sem alucinar</h3><p>O Coach só responde com dados existentes no estado; fora do escopo, oferece exemplos válidos.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>08</b></div>`
+},
+{
+  title: "Arquitetura",
+  time: "0:50",
+  fala: "Gabriel",
+  notes: `<p class="say">“A arquitetura é em três camadas: conteúdo, domínio e apresentação. Não usei framework nem build: são scripts clássicos, o que permite abrir o arquivo direto no navegador, sem instalar nada — e mantém a separação de responsabilidades que um framework daria.”</p>
+  <ul><li>Use a mão para mostrar as setas: views nunca falam com o armazenamento direto.</li><li>Diga que <span class="mono">store.js</span> é o coração testável — 113 testes rodam sem UI.</li><li>Se perguntarem “por que não React?”: portabilidade e ausência de build, com a mesma separação em camadas.</li></ul>`,
+  html: `
+  <div class="kicker">Arquitetura</div>
+  <h1>Três camadas, zero dependências<small>Scripts clássicos: abre em <span class="mono">file://</span>, sem instalação e sem build</small></h1>
+  <div class="body">
+    <div class="split" style="grid-template-columns:1.15fr .85fr">
+      <div class="stack">
+        <div class="layer"><span class="tag">views/</span><b>Apresentação</b><span>11 telas renderizadas por funções puras de HTML + eventos. Nunca acessa o armazenamento direto.</span></div>
+        <div class="arrowdown">▼</div>
+        <div class="layer"><b>Domínio</b><span class="tag">store.js</span><span>Regras de negócio, cálculos, progressão, metas, ligas, persistência e migração.</span></div>
+        <div class="arrowdown">▼</div>
+        <div class="layer"><b>Conteúdo</b><span class="tag">data.js</span><span>58 exercícios, 77 alimentos, 8 modalidades, 4 quadras e mapas de imagem.</span></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>Serviços de apoio</h3><p><b>app.js</b> roteador, modais e foco · <b>coach.js</b> motor de intenções · <b>charts.js</b> gráficos em canvas · <b>exphotos/foodphotos</b> acervo de imagens · <b>sw.js</b> cache offline.</p></div>
+        <div class="grid c2">
+          <div class="stat"><b>9.320</b><span>linhas de JavaScript</span></div>
+          <div class="stat"><b>1.389</b><span>linhas de CSS</span></div>
+        </div>
+        <p class="small muted" style="margin:0">Testável: a suíte roda o domínio isolado, sem navegador e sem tocar nos dados reais.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>09</b></div>`
+},
+{
+  title: "Modelo de dados",
+  optional: true,
+  time: "0:40",
+  fala: "Gabriel",
+  notes: `<p class="say">“Todo o estado vive em uma única chave versionada do localStorage. Há migração automática da chave antiga, exportação em JSON para backup e CSV para análise externa.”</p>
+  <ul><li>Mostre que a versão está na chave: <span class="mono">herafit.state.v1</span>.</li><li>Explique a migração: quem já usava a versão anterior não perde dados.</li><li>Privacidade: nada sai do dispositivo — é o RNF-05.</li></ul>`,
+  html: `
+  <div class="kicker">Modelo de dados</div>
+  <h1>Um estado, versionado e migrável<small>Persistência local com backup — o dado de saúde não sai do dispositivo</small></h1>
+  <div class="body">
+    <div class="split">
+      <div class="grid c2" style="gap:10px">
+        <div class="card"><h3>Perfil e metas</h3><p>Antropometria, objetivo, nível, equipamento e metas calculadas.</p></div>
+        <div class="card"><h3>Dias</h3><p>Refeições por período, água e totais nutricionais.</p></div>
+        <div class="card"><h3>Treinos e sessões</h3><p>Fichas, séries, cargas, sessão ativa persistida e histórico.</p></div>
+        <div class="card"><h3>Esporte e agenda</h3><p>Registros por modalidade e reservas de quadra.</p></div>
+        <div class="card"><h3>Liga</h3><p>Competições, participantes e pontuação por período.</p></div>
+        <div class="card"><h3>Assistente</h3><p>Histórico de mensagens com chips e ações.</p></div>
+      </div>
+      <div class="stack">
+        <div class="card tint"><h3>Chave e versão</h3><p class="mono" style="font-size:13px;color:#dbe7f3">localStorage["herafit.state.v1"]</p><p style="margin-top:8px">Migração automática de <span class="mono">arenafit.state.v1</span> na primeira carga.</p></div>
+        <div class="card"><h3>Portabilidade</h3><p>Backup completo em JSON e exportação de treinos/refeições em CSV (separador compatível com Excel pt-BR).</p></div>
+        <div class="stat"><b>173</b><span>imagens locais · 6,2 MB no total</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>10</b></div>`
+},
+{
+  title: "Demonstração: início e treinos",
+  time: "1:00",
+  fala: "Isadora B.",
+  notes: `<p class="say">“Esta é a tela de início: em uma olhada o usuário vê o treino do dia, o score de adesão, as calorias e a água. Ao lado, as fichas por dia da semana, com a divisão muscular e o total de séries.”</p>
+  <ul><li>Aponte o score 0–100: “é adesão, não performance”.</li><li>Mostre que cada ficha tem foto real do exercício.</li><li>Se o tempo estiver curto, pule direto para a sessão no próximo slide.</li></ul>`,
+  html: `
+  <div class="kicker">Demonstração · 1 de 5</div>
+  <h1>Início e fichas de treino<small>Um olhar resolve “o que eu faço hoje?”</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <figure class="shot"><img src="docs/img/02-dashboard.png" alt="Tela de início do HeraFit com treino do dia, score e macros"><figcaption>Início · treino do dia, score 0–100, macros, água e peso</figcaption></figure>
+      <figure class="shot"><img src="docs/img/03-treinos.png" alt="Fichas de treino por dia da semana com fotos dos exercícios"><figcaption>Treinos · fichas A/B/C por dia, com foto e séries</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>11</b></div>`
+},
+{
+  title: "Demonstração: sessão e progressão",
+  time: "0:50",
+  fala: "Isadora B.",
+  notes: `<p class="say">“Durante o treino, cada série é marcada e a sessão sobrevive a recarregar a página. Ao finalizar, o app mostra volume e duração — e só aumenta a carga dos exercícios em que todas as séries foram completadas.”</p>
+  <ul><li>Destaque a persistência da sessão ativa: é o RNF-09.</li><li>Explique a regra de progressão: segurança antes de performance.</li><li>Se possível, recarregue a página ao vivo aqui — é o momento de maior impacto.</li></ul>`,
+  html: `
+  <div class="kicker">Demonstração · 2 de 5</div>
+  <h1>Sessão de treino e sobrecarga progressiva<small>Marcar séries, cronômetro, descanso e resumo com volume total</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <figure class="shot"><img src="docs/img/04-sessao.png" alt="Tela de sessão de treino com séries, cargas e progresso"><figcaption>Sessão · séries, “última vez: carga × reps” e progresso</figcaption></figure>
+      <figure class="shot"><img src="docs/img/15-resumo-treino.png" alt="Resumo do treino com duração, séries e volume"><figcaption>Resumo · duração, séries, volume e +2,5 kg nos completos</figcaption></figure>
+    </div>
+    <div class="quote" style="font-size:15px">A carga só sobe <b>onde todas as séries foram concluídas</b> — regra derivada da sobrecarga progressiva, aplicada com segurança.</div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>12</b></div>`
+},
+{
+  title: "Demonstração: dietas",
+  time: "0:45",
+  fala: "Isadora R.",
+  notes: `<p class="say">“No diário alimentar, registrar leva três toques: buscar, ajustar a porção e adicionar. Cada alimento tem foto real, e o recálculo de macros é imediato.”</p>
+  <ul><li>Busque “frango” e ajuste para 150 g ao vivo.</li><li>Mostre o impacto na meta do dia e a água.</li><li>Comente o acervo: 77 alimentos, uma foto por alimento.</li></ul>`,
+  html: `
+  <div class="kicker">Demonstração · 3 de 5</div>
+  <h1>Diário alimentar<small>Buscar → ajustar porção → adicionar: três interações (RNF-01)</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <figure class="shot"><img src="docs/img/07-dietas.png" alt="Tela de dietas com refeições, macros e água"><figcaption>Dietas · refeições com foto, macros e hidratação</figcaption></figure>
+      <figure class="shot"><img src="docs/img/23-adicionar-alimento.png" alt="Seletor de alimentos com fotos e filtros"><figcaption>Seletor · 77 alimentos com foto, busca e categorias</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>13</b></div>`
+},
+{
+  title: "Demonstração: esportes e quadras",
+  time: "0:40",
+  fala: "Isadora R.",
+  notes: `<p class="say">“O módulo esportivo calcula o gasto a partir do kcal/min de cada modalidade, ajustado por peso e intensidade, e permite reservar quadra. Duas reservas no mesmo horário são bloqueadas — e a reserva aparece na agenda integrada.”</p>
+  <ul><li>Registre uma atividade de 60 minutos e mostre o gráfico semanal.</li><li>Tente o conflito de horário: é a regra mais visível para a banca.</li><li>Mostre a agenda juntando treino e reserva.</li></ul>`,
+  html: `
+  <div class="kicker">Demonstração · 4 de 5</div>
+  <h1>Esportes, quadras e agenda<small>Gasto por intensidade, reserva com validação e visão semanal</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <figure class="shot"><img src="docs/img/08-esportes.png" alt="Tela de esportes com registro de atividade e quadras"><figcaption>Esportes · registro por MET e reserva de quadra</figcaption></figure>
+      <figure class="shot"><img src="docs/img/11-agenda.png" alt="Agenda com treinos e reservas de quadra"><figcaption>Agenda · treinos e reservas no mesmo calendário</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>14</b></div>`
+},
+{
+  title: "Demonstração: liga e progresso",
+  optional: true,
+  time: "0:30",
+  fala: "Isadora R.",
+  notes: `<p class="say">“A liga transforma constância em disputa: ranking por treinos, carga e hidratação. O progresso consolida volume, recordes e medidas.”</p>
+  <ul><li>Seja honesto: os rivais são simulados (limitação declarada).</li><li>Mostre o destaque da posição do usuário.</li><li>Pule rápido para o Coach — ele é o diferencial.</li></ul>`,
+  html: `
+  <div class="kicker">Demonstração · 5 de 5</div>
+  <h1>Liga e progresso<small>Gamificação sobre dados reais do usuário</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <figure class="shot"><img src="docs/img/09-liga.png" alt="Ranking da liga com posição do usuário"><figcaption>Liga · ranking por competição (treinos, carga, hidratação)</figcaption></figure>
+      <figure class="shot"><img src="docs/img/06-progresso-treinos.png" alt="Gráficos de volume semanal e frequência"><figcaption>Progresso · volume semanal, frequência e recordes</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>15</b></div>`
+},
+{
+  title: "Coach IA",
+  time: "0:50",
+  fala: "Thomas",
+  notes: `<p class="say">“O Coach tem dois motores com a mesma cara. No padrão, ele é local: 18 intenções, respostas determinísticas, funciona sem rede e com ações diretas — como iniciar o treino. E, se o usuário quiser respostas abertas para qualquer pergunta, ele conecta a própria chave de um LLM: o app manda um resumo dos dados, o modelo pode consultar quatro ferramentas e a resposta vem em streaming. Sem servidor no meio.”</p>
+  <ul><li>Comece no modo local: “quanto levantar no supino?” e clique em Iniciar treino.</li><li>Troque para a aba IA avançada e mostre o cartão de conexão: 5 provedores, chave só no navegador.</li><li>Feche dizendo por que o local é o padrão: custo zero, offline e respostas testáveis.</li></ul>`,
+  html: `
+  <div class="kicker">Diferencial</div>
+  <h1>Dois motores, uma interface<small>Local, offline e determinístico · IA avançada com a chave do usuário</small></h1>
+  <div class="body">
+    <div class="grid c2" style="gap:12px">
+      <figure class="shot compact"><img src="docs/img/19-coach.png" alt="Coach IA no modo local com sugestões" style="object-position:center 62%"><figcaption>Local · 18 intenções, offline, com ações diretas</figcaption></figure>
+      <figure class="shot compact"><img src="docs/img/21-ia-setup.png" alt="Tela de conexão da IA avançada com provedor e chave" style="object-position:center bottom"><figcaption>IA avançada · chave do usuário, sem servidor</figcaption></figure>
+    </div>
+    <div class="grid c4" style="gap:10px">
+      <div class="stat"><b>18</b><span>intenções no modo local</span></div>
+      <div class="stat"><b>4</b><span>ferramentas do modelo</span></div>
+      <div class="stat"><b>5</b><span>provedores suportados</span></div>
+      <div class="stat"><b>26</b><span>testes de IA no total</span></div>
+    </div>
+    <p class="small muted" style="margin:0">Modo local é o padrão: responde em &lt; 1 s, sem rede e sem custo. O modo avançado é opt-in, com streaming palavra por palavra, contexto do histórico e <i>fallback</i> para o local em qualquer erro.</p>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>16</b></div>`
+},
+{
+  title: "Código: IA agêntica",
+  time: "0:45",
+  fala: "Thomas",
+  notes: `<p class="say">“Este é o trecho que a banca costuma pedir: o motor da IA avançada. Não é um prompt gigante, é um laço. O app manda a conversa com a definição de quatro ferramentas, recebe a resposta em streaming e, quando o modelo pede uma ferramenta, executa no próprio navegador, devolve o resultado em JSON e reenvia — até três rodadas. O usuário vê o texto sendo escrito, e o modelo só fala de números que existem no histórico dele.”</p>
+  <ul><li>Aponte a linha do <span class="mono">extra_content</span>: “o Gemini 3 recusa a segunda rodada se o <i>thought_signature</i> não voltar — foi um bug real, achado em teste”.</li><li>Cite as quatro ferramentas: consultar dados, buscar exercício, calcular alimento e montar treino.</li><li>Feche com a consequência: ferramenta é o que impede a alucinação de carga e de caloria.</li></ul>`,
+  html: `
+  <div class="kicker">Código · IA avançada</div>
+  <h1>Um laço agêntico, não um prompt<small>Streaming, quatro ferramentas e o thought_signature que o Gemini 3 exige na volta</small></h1>
+  <div class="body">
+    <div class="codebox"><div class="ln"><span class="n">583</span><span class="c">              tool_calls: toolCalls.<span class="c-f">map</span>((c, i) =&gt; {</span></div><div class="ln"><span class="n">584</span><span class="c">                <span class="c-k">const</span> call = {</span></div><div class="ln"><span class="n">585</span><span class="c">                  id: c.id || <span class="c-s">"call_"</span> + i,</span></div><div class="ln"><span class="n">586</span><span class="c">                  type: <span class="c-s">"function"</span>,</span></div><div class="ln"><span class="n">587</span><span class="c">                  <span class="c-k">function</span>: { name: c.name, arguments: c.args || <span class="c-s">"{}"</span> },</span></div><div class="ln"><span class="n">588</span><span class="c">                };</span></div><div class="ln"><span class="n">589</span><span class="c">                <span class="c-cm">// Gemini 3 recusa a segunda rodada se não devolvermos o thought_signature</span></span></div><div class="ln"><span class="n">590</span><span class="c">                <span class="c-f">if</span> (c.extra) call.extra_content = c.extra;</span></div><div class="ln"><span class="n">591</span><span class="c">                <span class="c-k">return</span> call;</span></div><div class="ln"><span class="n">592</span><span class="c">              }),</span></div><div class="ln"><span class="n">593</span><span class="c">            },</span></div><div class="ln"><span class="n">594</span><span class="c">          ]);</span></div><div class="ln"><span class="n">595</span><span class="c">          toolCalls.<span class="c-f">forEach</span>((c, i) =&gt; {</span></div><div class="ln"><span class="n">596</span><span class="c">            <span class="c-k">let</span> args = {};</span></div><div class="ln"><span class="n">597</span><span class="c">            <span class="c-k">try</span> { args = <span class="c-ap">JSON</span>.<span class="c-f">parse</span>(c.args || <span class="c-s">"{}"</span>); } <span class="c-f">catch</span> (e) { args = {}; }</span></div><div class="ln"><span class="n">598</span><span class="c">            messages.<span class="c-f">push</span>({ role: <span class="c-s">"tool"</span>, tool_call_id: c.id || <span class="c-s">"call_"</span> + i, content: <span class="c-f">runTool</span>(c.name, args).<span class="c-f">slice</span>(<span class="c-n">0</span>, <span class="c-n">4000</span>) });</span></div><div class="ln"><span class="n">599</span><span class="c">          });</span></div><div class="ln"><span class="n">600</span><span class="c">          <span class="c-f">if</span> (o.onReset) o.<span class="c-f">onReset</span>();</span></div></div>
+    <p class="small muted" style="margin:0">Pergunta → o modelo pede uma ferramenta → o app executa no <span class="mono">Store</span> → o resultado volta como mensagem <span class="mono">tool</span> → a resposta cita os números reais do histórico. Até três rodadas por pergunta.</p>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>17</b></div>`
+},{
+  title: "Código: carga e recorde",
+  time: "0:45",
+  fala: "Gabriel",
+  notes: `<p class="say">“Aqui está a regra que faz o app prescrever carga em vez de só registrar. Toda série concluída vira um e1RM pela fórmula de Epley, o que permite comparar 30 kg por 10 repetições com 34 kg por 6 na mesma régua — recorde é o maior e1RM do histórico, não o maior peso solto. E quando o usuário fecha todas as séries de um exercício, a próxima ficha já vem com 2,5 kg a mais: sobrecarga progressiva sem planilha.”</p>
+  <ul><li>Mostre a ficha com a carga subindo depois de uma sessão completa.</li><li>Justifique o e1RM: pesos diferentes com repetições diferentes não são comparáveis.</li><li>Antecipe a crítica: regra simples e conservadora, 2,5 kg, coberta por teste automatizado.</li></ul>`,
+  html: `
+  <div class="kicker">Código · Regra de treino</div>
+  <h1>Recorde por e1RM e +2,5 kg automático<small>Comparar séries diferentes na mesma régua e progredir sem planilha</small></h1>
+  <div class="body">
+    <div class="codebox" style="font-size:15px"><div class="ln"><span class="n">597</span><span class="c">  <span class="c-k">function</span> <span class="c-f">exercisePR</span>(exId) {</span></div><div class="ln"><span class="n">598</span><span class="c">    <span class="c-k">let</span> best = null;</span></div><div class="ln"><span class="n">599</span><span class="c">    state.history.<span class="c-f">forEach</span>((h) =&gt; {</span></div><div class="ln"><span class="n">600</span><span class="c">      (h.items || []).<span class="c-f">forEach</span>((it) =&gt; {</span></div><div class="ln"><span class="n">601</span><span class="c">        <span class="c-f">if</span> (it.exId !== exId || !it.doneSets || !(it.weight &gt; <span class="c-n">0</span>)) <span class="c-k">return</span>;</span></div><div class="ln"><span class="n">602</span><span class="c">        <span class="c-k">const</span> e = <span class="c-f">e1rm</span>(it.weight, it.reps);</span></div><div class="ln"><span class="n">603</span><span class="c">        <span class="c-f">if</span> (!best || e &gt; best.e1rm) {</span></div><div class="ln"><span class="n">604</span><span class="c">          best = { exId, weight: it.weight, reps: it.reps, <span class="c-ap">date</span>: h.<span class="c-ap">date</span>, e1rm: e };</span></div><div class="ln"><span class="n">605</span><span class="c">        }</span></div><div class="ln"><span class="n">606</span><span class="c">      });</span></div><div class="ln"><span class="n">607</span><span class="c">    });</span></div><div class="ln"><span class="n">608</span><span class="c">    <span class="c-k">return</span> best;</span></div><div class="ln"><span class="n">609</span><span class="c">  }</span></div></div>
+    <div class="grid c3" style="gap:10px">
+      <div class="stat"><b>e1RM</b><span>peso × (1 + reps ÷ 30)</span></div>
+      <div class="stat"><b>40 kg</b><span>30 kg × 10 repetições estimam 40 kg de 1RM</span></div>
+      <div class="stat"><b>+2,5 kg</b><span>na ficha seguinte, quando todas as séries fecham</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>18</b></div>`
+},{
+  title: "Qualidade: testes",
+  time: "0:40",
+  fala: "Thomas",
+  notes: `<p class="say">“A suíte cobre o domínio: 113 casos em 13 grupos, rodando em menos de 100 milissegundos, com armazenamento isolado para não tocar nos dados do usuário. Isso permite refatorar sem medo.”</p>
+  <ul><li>Abra <span class="mono">tests.html</span> e rode ao vivo: 113 verdes.</li><li>Cite os grupos mais “de engenharia”: progressão, conflito de reserva, migração.</li><li>Seja claro: não há testes de UI automatizados — está nas limitações.</li></ul>`,
+  html: `
+  <div class="kicker">Qualidade</div>
+  <h1>113 testes automatizados no domínio<small>Regras de negócio testáveis sem interface, em armazenamento isolado</small></h1>
+  <div class="body">
+    <div class="split" style="grid-template-columns:1.15fr .85fr">
+      <figure class="shot"><img src="docs/img/18-testes.png" alt="Página de testes com 113 casos e nenhuma falha" style="object-fit:contain"><figcaption>113/113 verdes · execução em ~57 ms</figcaption></figure>
+      <div class="stack">
+        <div class="grid c2" style="gap:10px">
+          <div class="stat"><b>113</b><span>casos</span></div>
+          <div class="stat"><b>13</b><span>grupos</span></div>
+        </div>
+        <div class="card"><h3>Exemplos de cobertura</h3><p>Metabolismo (Mifflin) · progressão de carga · conflito de reserva · migração de dados · scale de macros · ranking da liga · intenções do Coach · cobertura de fotos.</p></div>
+        <p class="small muted" style="margin:0">Lição aprendida: teste que depende de UI quebra por motivo errado — por isso o domínio é puro.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>19</b></div>`
+},
+{
+  title: "Acessibilidade e PWA",
+  time: "0:40",
+  fala: "Thomas",
+  notes: `<p class="say">“Duas preocupações atravessaram o projeto: acessibilidade, com WCAG 2.1 AA como referência, e funcionamento offline, com service worker. O app instala, abre sem rede e continua registrando treino.”</p>
+  <ul><li>Mostre o link “ir para o conteúdo” com Tab.</li><li>Ative o modo offline no DevTools e recarregue.</li><li>Comente o cuidado com modais: foco preso, ESC fecha, retorno de foco.</li></ul>`,
+  html: `
+  <div class="kicker">Acessibilidade e PWA</div>
+  <h1>Usável por teclado, disponível sem rede<small>WCAG 2.1 AA como referência e PWA instalável com cache local</small></h1>
+  <div class="body">
+    <div class="split">
+      <div class="stack">
+        <div class="card"><h3>Acessibilidade</h3><p>Link de salto · foco visível · armadilha de foco em modais · rótulos ARIA · contraste AA · respeito a <span class="mono">prefers-reduced-motion</span> · alvos de toque ≥ 44 px.</p></div>
+        <div class="card"><h3>PWA</h3><p>Manifest + service worker: instalação, ícone próprio, <i>network-first</i> para código e <i>cache-first</i> para imagens.</p></div>
+        <div class="grid c2" style="gap:10px">
+          <div class="stat"><b>195</b><span>arquivos em cache</span></div>
+          <div class="stat"><b>100%</b><span>das telas offline</span></div>
+        </div>
+      </div>
+      <figure class="shot"><img src="docs/img/13-mobile-dashboard.png" alt="Versão mobile do app"><figcaption>Responsivo de 320 px a 1920 px · navegação inferior no celular</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>20</b></div>`
+},
+{
+  title: "Resultados",
+  time: "0:35",
+  fala: "Isadora B.",
+  notes: `<p class="say">“Em números: 11 telas, 58 exercícios com foto real, 77 alimentos com foto, 8 modalidades, 4 quadras, 113 testes verdes, 9.320 linhas de JavaScript e nenhuma dependência externa.”</p>
+  <ul><li>Deixe a banca ler por 3 segundos antes de falar.</li><li>Termine pelo “0 dependências” — é o diferencial de engenharia.</li><li>Não prometa métricas que não foram medidas.</li></ul>`,
+  html: `
+  <div class="kicker">Resultados</div>
+  <h1>O artefato entregue<small>Tudo funcional, documentado e verificável — sem backend e sem dependências</small></h1>
+  <div class="body">
+    <div class="grid c4">
+      <div class="stat"><b>11</b><span>telas completas</span></div>
+      <div class="stat"><b>58</b><span>exercícios com foto real</span></div>
+      <div class="stat"><b>77</b><span>alimentos com foto</span></div>
+      <div class="stat"><b>113</b><span>testes automatizados</span></div>
+    </div>
+    <div class="grid c4">
+      <div class="stat"><b>8</b><span>modalidades esportivas</span></div>
+      <div class="stat"><b>4</b><span>quadras com reserva</span></div>
+      <div class="stat"><b>9.320</b><span>linhas de JavaScript</span></div>
+      <div class="stat"><b>0</b><span>dependências externas</span></div>
+    </div>
+    <div class="grid c3">
+      <div class="card"><h3>Verificação</h3><p>11 rotas sem erro de console e 0 imagens quebradas na varredura final.</p></div>
+      <div class="card"><h3>Documentação</h3><p>7 documentos técnicos com 1.645 linhas e 23 capturas de tela.</p></div>
+      <div class="card"><h3>Entrega</h3><p>Roda em <span class="mono">file://</span> ou em qualquer servidor estático.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>21</b></div>`
+},
+{
+  title: "Limitações e ameaças à validade",
+  time: "0:30",
+  fala: "Isadora B.",
+  notes: `<p class="say">“As limitações são conscientes e declaradas: sem backend, rivais simulados, estimativas calóricas que não são prescrição e validação técnica, sem teste com usuários externos.”</p>
+  <ul><li>Declarar limitação não tira nota — esconder, sim.</li><li>Diferencie limitação de defeito: nada aqui é bug, é escopo.</li><li>Emende nos trabalhos futuros.</li></ul>`,
+  html: `
+  <div class="kicker">Limitações</div>
+  <h1>O que o trabalho não faz<small>Escopo declarado — e por que cada escolha foi consciente</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <div class="card"><h3>Sem backend e sem sincronização</h3><p>O dado vive no dispositivo. Trocar de aparelho exige exportar e importar o backup em JSON.</p></div>
+      <div class="card"><h3>Rivais das ligas simulados</h3><p>Modelo determinístico para validar ranking e progressão; não há multiplayer real.</p></div>
+      <div class="card"><h3>Valores nutricionais são referências</h3><p>Base tabelada para fins educacionais — não é prescrição dietética nem médica.</p></div>
+      <div class="card"><h3>Validação técnica, não com usuários</h3><p>113 testes e roteiro de validação das telas; um estudo com usuários está nos trabalhos futuros.</p></div>
+    </div>
+    <p class="small muted" style="margin:0">Ameaças à validade: o Coach foi avaliado por testes de intenção, não por juízes humanos; e o desempenho foi medido em máquina local, não em dispositivos de baixo custo.</p>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>22</b></div>`
+},
+{
+  title: "Trabalhos futuros",
+  time: "0:25",
+  fala: "Isadora R.",
+  notes: `<p class="say">“O caminho natural é backend com autenticação, ligas entre usuários reais, integração com wearables, testes ponta a ponta e um modelo local no dispositivo para respostas abertas sem rede.”</p>
+  <ul><li>Ordene por prioridade: backend primeiro.</li><li>Modelo local é a evolução da IA — hoje ela depende da chave do usuário.</li><li>Não abra demais: 25 segundos.</li></ul>`,
+  html: `
+  <div class="kicker">Trabalhos futuros</div>
+  <h1>Evoluções naturais<small>Em ordem de prioridade</small></h1>
+  <div class="body">
+    <div class="grid c3">
+      <div class="card"><h3><span class="num">1</span> Backend + autenticação</h3><p>API com Postgres para sincronizar entre dispositivos e habilitar ligas reais.</p></div>
+      <div class="card"><h3><span class="num">2</span> Testes ponta a ponta</h3><p>Playwright cobrindo os fluxos críticos: treino, dieta e reserva.</p></div>
+      <div class="card"><h3><span class="num">3</span> Wearables</h3><p>Importar passos, sono e frequência cardíaca de Health Connect / HealthKit.</p></div>
+      <div class="card"><h3><span class="num">4</span> Modelo no dispositivo</h3><p>Rodar um LLM pequeno via WebGPU para ter respostas abertas também sem rede e sem chave.</p></div>
+      <div class="card"><h3><span class="num">5</span> Vídeos de execução</h3><p>Complementar as fotos de exercício com demonstrações curtas.</p></div>
+      <div class="card"><h3><span class="num">6</span> Estudo com usuários</h3><p>Avaliação de usabilidade com SUS e métricas de adesão em 8 semanas.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>23</b></div>`
+},
+{
+  title: "Conclusão",
+  time: "0:25",
+  fala: "Isadora R.",
+  notes: `<p class="say">“Concluí que é possível entregar um produto com regras de negócio reais, acessibilidade, offline e testes usando apenas a plataforma web — e mantendo o dado de saúde sob controle de quem treina. As três contribuições são a integração, o assistente explicável e a engenharia sem dependências.”</p>
+  <ul><li>Feche olhando para a banca, não para o slide.</li><li>Não repita a lista de funcionalidades.</li><li>Termine com a frase de contribuição.</li></ul>`,
+  html: `
+  <div class="kicker">Conclusão</div>
+  <h1>Três contribuições<small>O que este trabalho deixa para quem vier depois</small></h1>
+  <div class="body">
+    <div class="grid c3">
+      <div class="card tint"><div class="ico">A</div><h3>Integração real</h3><p>Treino, nutrição, esporte e competição em um único modelo de dados — o histórico de uma área alimenta a outra.</p></div>
+      <div class="card tint"><div class="ico">B</div><h3>Assistente explicável</h3><p>Recomendações geradas por regras auditáveis e testadas, sem depender de nuvem nem expor dados de saúde.</p></div>
+      <div class="card tint"><div class="ico">C</div><h3>Engenharia enxuta</h3><p>Arquitetura em camadas, acessibilidade e offline com zero dependências — reprodutível em qualquer máquina.</p></div>
+    </div>
+    <div class="quote" style="font-size:16px">O objetivo era provar que dá para unir essas frentes <b>sem abrir mão de qualidade de engenharia</b>. O artefato, os 113 testes e a documentação são a evidência.</div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>24</b></div>`
+},
+{
+  title: "Referências",
+  time: "0:10",
+  fala: "Isadora R.",
+  notes: `<p>Não leia. Deixe no ar durante as perguntas — a banca costuma conferir uma ou outra.</p>
+  <ul><li>Se pedirem a fonte de uma fórmula, aponte a referência e diga onde está implementada.</li><li>Tenha o TCC escrito à mão para consulta.</li></ul>`,
+  html: `
+  <div class="kicker">Referências</div>
+  <h1>Referências principais<small>ABNT NBR 6023:2025 · demais fontes no documento completo</small></h1>
+  <div class="body">
+    <div class="grid c2" style="gap:10px">
+      <div class="card"><p class="small">AINSWORTH, B. E. et al. Compendium of Physical Activities: a second update of codes and MET values. <b>Medicine &amp; Science in Sports &amp; Exercise</b>, v. 43, n. 8, 2011.</p></div>
+      <div class="card"><p class="small">ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <b>NBR 14724</b>: informação e documentação — trabalhos acadêmicos. Rio de Janeiro, 2024.</p></div>
+      <div class="card"><p class="small">EPLEY, B. <b>Poundage chart</b>. Boyd Epley Workout, 1985.</p></div>
+      <div class="card"><p class="small">FLECK, S. J.; KRAEMER, W. J. <b>Fundamentos do treinamento de força muscular</b>. 4. ed. Porto Alegre: Artmed, 2017.</p></div>
+      <div class="card"><p class="small">HEVNER, A. R. et al. Design Science in Information Systems Research. <b>MIS Quarterly</b>, v. 28, n. 1, 2004.</p></div>
+      <div class="card"><p class="small">MIFFLIN, M. D. et al. A new predictive equation for resting energy expenditure in healthy individuals. <b>Am J Clin Nutr</b>, v. 51, 1990.</p></div>
+      <div class="card"><p class="small">PRESSMAN, R. S.; MAXIM, B. R. <b>Engenharia de Software</b>. 9. ed. Porto Alegre: AMGH, 2021.</p></div>
+      <div class="card"><p class="small">RYAN, R. M.; DECI, E. L. Self-determination theory and the facilitation of intrinsic motivation. <b>American Psychologist</b>, v. 55, n. 1, 2000.</p></div>
+      <div class="card"><p class="small">W3C. <b>Web Content Accessibility Guidelines (WCAG) 2.1</b>. 2018.</p></div>
+      <div class="card"><p class="small">W3C. <b>Service Workers 1</b>. W3C Candidate Recommendation, 2019.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Defesa de TCC · HeraFit</span><b>25</b></div>`
+},
+{
+  title: "Encerramento",
+  time: "0:10",
+  fala: "Isadora R.",
+  notes: `<p class="say">“Obrigado. Fico à disposição para as perguntas — e, se quiserem, posso abrir o app ao vivo para qualquer funcionalidade que tenha ficado dúvida.”</p>
+  <ul><li>Aguarde a primeira pergunta em silêncio, sem preencher o vazio.</li><li>Anote a pergunta antes de responder (ganha 2 segundos de raciocínio).</li><li>Se não souber: “não implementei isso; seria o próximo passo porque…” — nunca invente.</li></ul>`,
+  html: `
+  <div class="cover" style="grid-template-columns:1.15fr .85fr">
+    <div>
+      <img class="logo-word" src="assets/brand/herafit-logo.png" alt="HeraFit" style="width:186px;margin-bottom:16px">
+      <h1 style="font-size:64px;margin-bottom:14px">Obrigado<em style="color:var(--lime)">.</em></h1>      <p class="lead">Perguntas? Posso abrir qualquer tela ao vivo — inclusive o modo offline e a suíte de testes.</p>
+      <div class="chip-row">
+        <span class="pill">Demo disponível</span>
+        <span class="pill mute">113 testes verdes</span>
+        <span class="pill mute">Offline ✓</span>
+      </div>
+    </div>
+    <div class="art" style="min-height:420px">
+      <img src="assets/img/comp-banner.jpg" alt="Pessoas treinando juntas">
+    </div>
+  </div>`
+},
+/* ============================================================
+   Slides de backup — não entram no tempo; abra só se a banca pedir.
+   ============================================================ */
+{
+  title: "Backup · Matriz de rastreabilidade",
+  backup: true,
+  time: "—",
+  fala: "Gabriel",
+  notes: `<p>Use quando pedirem “onde isso está no código?”. Aponte uma linha e o teste correspondente.</p><ul><li>Matriz completa em <span class="mono">docs/REQUISITOS.md</span>.</li><li>Se pedirem cobertura: “cobertura de requisitos é 100%; cobertura de linhas não foi medida”.</li></ul>`,
+  html: `
+  <div class="kicker">Backup</div>
+  <h1>Rastreabilidade: requisito → código → teste<small>Amostra da matriz — 54 requisitos mapeados em <span class="mono">docs/REQUISITOS.md</span></small></h1>
+  <div class="body">
+    <table class="tbl">
+      <tr><th>Requisito</th><th>Implementação</th><th>Teste</th><th>Evidência</th></tr>
+      <tr><td>RF-02 · TMB, TDEE e metas</td><td class="mono">Store.bmr / tdee / goals</td><td>Metabolismo e metas</td><td>Perfil · captura 12</td></tr>
+      <tr><td>RF-08 · Fichas por dia</td><td class="mono">treinos.js</td><td>Treino e sessão</td><td>captura 03</td></tr>
+      <tr><td>RF-12 · Progressão e 1RM</td><td class="mono">Store.applyProgression / e1rm</td><td>Progressão (2 casos)</td><td>captura 16</td></tr>
+      <tr><td>RF-14 · Reserva com conflito</td><td class="mono">Store.bookCourt</td><td>Esportes e quadras</td><td>captura 08</td></tr>
+      <tr><td>RF-17 · Ranking da liga</td><td class="mono">Store.compLeaderboard</td><td>Competições</td><td>captura 09</td></tr>
+      <tr><td>RF-23 · Coach IA</td><td class="mono">coach.js + Store.addCoachMessage</td><td>Coach IA (16 casos)</td><td>capturas 19/20</td></tr>
+      <tr><td>RNF-10 · Offline</td><td class="mono">sw.js + manifest</td><td>Checklist PWA</td><td>demo offline</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Backup</span><b>B1</b></div>`
+},
+{
+  title: "Backup · Fórmulas implementadas",
+  backup: true,
+  time: "—",
+  fala: "Cauã",
+  notes: `<p>Decore os três números do exemplo: 1.774 kcal de TMB, 672 kcal de futebol e 101,3 kg de 1RM. Se a banca duvidar de uma fórmula, mostre a conta.</p>`,
+  html: `
+  <div class="kicker">Backup</div>
+  <h1>As contas, abertas<small>Exemplos com um usuário de 80 kg, 175 cm e 25 anos</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <div class="card"><h3>Taxa metabólica basal</h3><p class="mono" style="font-size:13px;color:#dbe7f3">TMB = 10·peso + 6,25·altura − 5·idade + 5</p><p style="margin-top:8px">10·80 + 6,25·175 − 5·25 + 5 = <b>1.774 kcal</b>. Com fator de atividade 1,55 → <b>2.749 kcal</b> de TDEE; em cutting (−15%) → <b>2.336 kcal</b>.</p></div>
+      <div class="card"><h3>Força máxima estimada</h3><p class="mono" style="font-size:13px;color:#dbe7f3">1RM = carga · (1 + reps/30)</p><p style="margin-top:8px">80 kg × 8 reps → 80 · 1,2667 = <b>101,3 kg</b>. É o número usado nos recordes.</p></div>
+      <div class="card"><h3>Gasto por esporte</h3><p class="mono" style="font-size:13px;color:#dbe7f3">kcal = kcal/min · (peso/75) · min · fator</p><p style="margin-top:8px">Futebol 9 kcal/min · 80 kg · 60 min · intenso (1,25) → <b>720 kcal</b>. Fatores: leve 0,8 · médio 1,0 · intenso 1,25.</p></div>
+      <div class="card"><h3>Progressão de carga</h3><p class="mono" style="font-size:13px;color:#dbe7f3">se sériesFeitas === séries → +2,5 kg</p><p style="margin-top:8px">Só em exercícios com carga &gt; 0 e todas as séries concluídas. Desmarcar uma série impede o aumento.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Backup</span><b>B2</b></div>`
+},
+{
+  title: "Backup · Segurança e privacidade",
+  backup: true,
+  time: "—",
+  fala: "Gabriel",
+  notes: `<p>“Não há servidor, então não há vazamento de servidor.” Mas seja honesto: não há CSP e o dado fica no navegador — limpar o cache apaga. A mitigação é o backup em JSON.</p>`,
+  html: `
+  <div class="kicker">Backup</div>
+  <h1>Superfície de risco é pequena — e conhecida<small>Nenhuma requisição de dados em runtime</small></h1>
+  <div class="body">
+    <div class="grid c2">
+      <div class="card"><h3>O que já está feito</h3><p>Todo texto dinâmico passa por <span class="mono">esc()</span> (escape de HTML) antes de entrar no DOM · nenhum dado do usuário vai para a rede · sem chaves ou segredos no código · sem scripts de terceiros · armazenamento isolado no domínio do usuário.</p></div>
+      <div class="card"><h3>O que não existe (e por quê)</h3><p>Sem login, sem senha e sem sessão de servidor — logo, sem vetor de autenticação. Sem backend, não há injeção de SQL. Não há CSP formal: o app não carrega recurso externo, o que reduz o risco a praticamente zero.</p></div>
+      <div class="card"><h3>LGPD</h3><p>Dado de saúde fica no dispositivo do titular, que pode exportar (portabilidade) ou apagar tudo em “Limpar dados” (eliminação). Não há compartilhamento com terceiros.</p></div>
+      <div class="card"><h3>Limite declarado</h3><p>Limpar os dados do navegador apaga o histórico. Mitigação: backup em JSON e exportação em CSV; sincronização exige backend (trabalho futuro).</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Backup</span><b>B3</b></div>`
+},
+{
+  title: "Backup · Decisões técnicas",
+  backup: true,
+  time: "—",
+  fala: "Gabriel",
+  notes: `<p>Esta é a resposta pronta para “por que não usou X?”. Sempre: decisão → alternativa → motivo, e o que se perde.</p>`,
+  html: `
+  <div class="kicker">Backup</div>
+  <h1>Decisão, alternativa e o que se perde<small>Toda escolha técnica tem um custo declarado</small></h1>
+  <div class="body">
+    <table class="tbl">
+      <tr><th>Decisão</th><th>Alternativa descartada</th><th>Por quê — e o custo</th></tr>
+      <tr><td>Scripts clássicos</td><td>React / Vue + bundler</td><td>Abre em <span class="mono">file://</span> sem build. Custo: sem reatividade automática — o estado é re-renderizado à mão.</td></tr>
+      <tr><td>localStorage</td><td>IndexedDB · SQLite (wasm)</td><td>Estado pequeno e síncrono, com migração versionada. Custo: limite de ~5 MB e sem consultas.</td></tr>
+      <tr><td>Canvas 2D</td><td>Chart.js / D3</td><td>Zero dependência e controle do devicePixelRatio. Custo: menos tipos de gráfico.</td></tr>
+      <tr><td>Coach por regras</td><td>LLM em nuvem / LLM local</td><td>Local é padrão: offline, determinístico, testável e sem custo. O LLM entra como modo opt-in, com a chave do usuário. Custo: dois caminhos para manter.</td></tr>
+      <tr><td>Fotos locais</td><td>CDN de imagens</td><td>Funciona offline e respeita licenças. Custo: 6,2 MB no repositório.</td></tr>
+      <tr><td>Testes de domínio</td><td>Só testes E2E</td><td>Rápidos (70 ms) e estáveis. Custo: não cobrem a camada visual — validada por roteiro.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Backup</span><b>B4</b></div>`
+},
+{
+  title: "Backup · Cronograma executado",
+  backup: true,
+  time: "—",
+  fala: "Cauã",
+  notes: `<p>Se perguntarem sobre prazos ou se “deu tempo”, mostre os três ciclos e o que entrou em cada um.</p>`,
+  html: `
+  <div class="kicker">Backup</div>
+  <h1>Três ciclos de construção<small>Cada ciclo terminou com o app funcionando — nunca com código quebrado</small></h1>
+  <div class="body">
+    <div class="stack">
+      <div class="layer"><b style="min-width:120px;color:var(--lime)">Ciclo 1</b><span>Base: perfil, onboarding, metas, fichas, sessão, dieta e progresso — com os primeiros testes do domínio.</span></div>
+      <div class="layer"><b style="min-width:120px;color:var(--lime)">Ciclo 2</b><span>Integração: esportes, quadras com reserva, liga, agenda, exportação e PWA — testes de esporte, reserva e liga.</span></div>
+      <div class="layer"><b style="min-width:120px;color:var(--lime)">Ciclo 3</b><span>Qualidade: Coach IA, acessibilidade, fotos reais de exercícios e alimentos, refino visual — fechando em <b>113 testes</b>.</span></div>
+      <div class="grid c3" style="margin-top:6px">
+        <div class="stat"><b>3</b><span>ciclos com entrega funcional</span></div>
+        <div class="stat"><b>100%</b><span>dos requisitos implementados</span></div>
+        <div class="stat"><b>0</b><span>dependências externas</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Backup</span><b>B5</b></div>`
+}
+];
+
+/* ============================================================
+   Motor de apresentação
+   ============================================================ */
+const deck = document.getElementById('deck');
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+const notesBox = document.getElementById('notes');
+const clock = document.getElementById('clock');
+const btnShort = document.getElementById('btnShort');
+
+let shortMode = false;          // true = versão enxuta (sem opcionais nem backup)
+let visible = [];               // índices globais dos slides visíveis
+let pos = 0;                    // posição dentro de visible
+
+SLIDES.forEach((s, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'slide' + (s.backup ? ' is-backup' : '');
+  sec.dataset.index = String(i + 1);
+  sec.dataset.kind = s.backup ? 'backup' : s.optional ? 'optional' : 'core';
+  sec.innerHTML = s.html;
+  deck.appendChild(sec);
+});
+const sections = Array.from(deck.children);
+
+function fit() {
+  const notesOpen = !notesBox.hidden;
+  const availW = window.innerWidth - (notesOpen ? 390 : 0);
+  const s = Math.min(availW / 1320, window.innerHeight / 790);
+  document.documentElement.style.setProperty('--s', String(s));
+}
+window.addEventListener('resize', fit);
+fit();
+
+function computeVisible() {
+  visible = SLIDES.map((s, i) => i).filter((i) => (shortMode ? !SLIDES[i].optional && !SLIDES[i].backup : true));
+}
+
+function goPos(p, push) {
+  pos = Math.max(0, Math.min(visible.length - 1, p));
+  const g = visible[pos];
+  sections.forEach((el, idx) => el.classList.toggle('active', idx === g));
+  progress.style.width = ((pos + 1) / visible.length * 100).toFixed(2) + '%';
+  counter.textContent = (pos + 1) + ' / ' + visible.length;
+  if (push !== false) history.replaceState(null, '', '#' + (g + 1));
+  renderNotes();
+}
+const next = () => goPos(pos + 1);
+const prev = () => goPos(pos - 1);
+
+function renderNotes() {
+  const s = SLIDES[visible[pos]];
+  document.getElementById('notesTitle').textContent = (pos + 1) + '. ' + s.title;
+  document.getElementById('notesTime').textContent = 'Tempo sugerido: ' + s.time + (s.fala ? '  -  Fala: ' + s.fala : '');
+  document.getElementById('notesBody').innerHTML = s.notes || '';
+}
+
+document.getElementById('next').addEventListener('click', next);
+document.getElementById('prev').addEventListener('click', prev);
+
+/* teclado */
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowright' || k === 'pagedown' || k === ' ' || k === 'enter') { e.preventDefault(); next(); }
+  else if (k === 'arrowleft' || k === 'pageup' || k === 'backspace') { e.preventDefault(); prev(); }
+  else if (k === 'home') { e.preventDefault(); goPos(0); }
+  else if (k === 'end') { e.preventDefault(); goPos(visible.length - 1); }
+  else if (k === 'n') { toggleNotes(); }
+  else if (k === 'g') { toggleSum(); }
+  else if (k === 'f') { toggleFull(); }
+  else if (k === 'p') { window.print(); }
+  else if (k === 't') { toggleShort(); }
+  else if (k === 'q') { e.preventDefault(); toggleQR(); }
+  else if (k === 'escape') { hideOverlays(); }
+});
+
+/* toque */
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+}, { passive: true });
+
+/* roteiro */
+function toggleNotes() {
+  notesBox.hidden = !notesBox.hidden;
+  document.body.classList.toggle('with-notes', !notesBox.hidden);
+  document.getElementById('btnNotes').style.background = notesBox.hidden ? '' : 'var(--lime)';
+  document.getElementById('btnNotes').style.color = notesBox.hidden ? '' : '#0a1017';
+  fit();
+}
+document.getElementById('btnNotes').addEventListener('click', toggleNotes);
+document.getElementById('notesClose').addEventListener('click', toggleNotes);
+
+/* sumário */
+const sum = document.getElementById('sum');
+const sumList = document.getElementById('sumList');
+function buildSum() {
+  sumList.innerHTML = '';
+  visible.forEach((g, p) => {
+    const s = SLIDES[g];
+    const li = document.createElement('li');
+    li.innerHTML = `<button><span class="i">${s.backup ? 'B' : String(p + 1).padStart(2, '0')}</span><span>${s.title}</span><span class="tm who">${s.fala || ""}</span><span class="tm">${s.time}</span></button>`;
+    li.querySelector('button').addEventListener('click', () => { goPos(p); toggleSum(false); });
+    sumList.appendChild(li);
+  });
+}
+function toggleSum(force) {
+  const show = typeof force === 'boolean' ? force : sum.hidden;
+  if (show) buildSum();
+  sum.hidden = !show;
+}
+document.getElementById('btnSum').addEventListener('click', () => toggleSum());
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+/* QR da plateia: aponta para o app em modo demonstração, no mesmo host do deck */
+const qrBox = document.getElementById('qr');
+const qrSlot = document.getElementById('qrSlot');
+const qrUrlEl = document.getElementById('qrUrl');
+const qrWarn = document.getElementById('qrWarn');
+
+function demoURL() {
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = '';
+  u.pathname = u.pathname.replace(/[^/]*$/, '') + 'plateia.html';
+  return u.toString();
+}
+
+function paintQR() {
+  const url = demoURL();
+  if (qrUrlEl) qrUrlEl.textContent = url;
+  if (qrSlot && window.qrcode) {
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      qrSlot.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    } catch (e) {
+      qrSlot.textContent = 'Não foi possível gerar o QR.';
+    }
+  }
+  if (qrWarn) {
+    const local = /^file:/.test(url) || /\/\/(localhost|127\.0\.0\.1)/.test(url);
+    const privado = /\/\/(192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(url);
+    qrWarn.hidden = false;
+    qrWarn.innerHTML = local
+      ? '<b>Atenção:</b> este endereço só existe neste computador. Para a plateia entrar, abra o deck pelo endereço da rede — execute <code>rede.cmd</code> e use o link exibido (algo como <b>http://192.168.x.x:5500/apresentacao.html</b>).'
+      : privado
+        ? 'Confira se o celular está na <b>mesma rede Wi-Fi</b> deste computador.'
+        : '<b>Link público:</b> a plateia entra por este endereço em qualquer rede — inclusive usando os dados móveis do celular.';
+  }
+}
+
+function toggleQR(force) {
+  const show = typeof force === 'boolean' ? force : qrBox.hidden;
+  if (show) paintQR();
+  qrBox.hidden = !show;
+}
+document.getElementById('btnQR').addEventListener('click', () => toggleQR());
+document.getElementById('qrClose').addEventListener('click', () => toggleQR(false));
+qrBox.addEventListener('click', (e) => { if (e.target === qrBox) toggleQR(false); });
+
+function hideOverlays() { sum.hidden = true; notesBox.hidden = true; qrBox.hidden = true; document.body.classList.remove('with-notes'); fit(); }
+
+/* versão enxuta: só o núcleo (ideal para editais que limitam a quantidade de slides) */
+function shortCount() {
+  return SLIDES.filter((s) => !s.optional && !s.backup).length;
+}
+function toggleShort() {
+  const current = visible[pos];
+  shortMode = !shortMode;
+  btnShort.textContent = shortMode ? 'Versão completa' : 'Versão ' + shortCount() + ' slides';
+  btnShort.style.background = shortMode ? 'var(--lime)' : '';
+  btnShort.style.color = shortMode ? '#0a1017' : '';
+  computeVisible();
+  const target = visible.indexOf(current);
+  goPos(target >= 0 ? target : Math.min(pos, visible.length - 1));
+  if (!sum.hidden) buildSum();
+}
+btnShort.addEventListener('click', toggleShort);
+
+/* tela cheia */
+function toggleFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+/* cronômetro */
+let t0 = null, tick = null;
+function fmt(ms) {
+  const s = Math.floor(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function startClock() {
+  if (tick) return;
+  t0 = Date.now();
+  tick = setInterval(() => { clock.textContent = fmt(Date.now() - t0); }, 500);
+}
+document.addEventListener('keydown', startClock, { once: true });
+document.addEventListener('click', startClock, { once: true });
+clock.addEventListener('click', () => {
+  clearInterval(tick); tick = null; clock.textContent = '00:00'; startClock();
+});
+
+/* rota por hash (#7) e modo (#20 para a versão enxuta) */
+computeVisible();
+const initial = parseInt((location.hash || '').replace('#', ''), 10);
+const idx = Number.isFinite(initial) && initial > 0 ? visible.indexOf(initial - 1) : 0;
+goPos(idx >= 0 ? idx : 0, false);
+window.addEventListener('hashchange', () => {
+  const n = parseInt((location.hash || '').replace('#', ''), 10);
+  const p = Number.isFinite(n) && n > 0 ? visible.indexOf(n - 1) : -1;
+  if (p >= 0 && p !== pos) goPos(p, false);
+});
+
+</script>
+</body>
+</html>

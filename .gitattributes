@@ -1,0 +1,5 @@
+# Só o que precisa de normalização: .cmd do Windows tem de ficar em CRLF.
+# Nada de text=auto aqui: o atualizar-plateia.ps1 compara trechos de texto
+# byte a byte com o index.html, então os arquivos ficam como estão no disco
+# (o repositório usa core.autocrlf=false).
+*.cmd text eol=crlf

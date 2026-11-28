@@ -1,0 +1,464 @@
+[
+    {
+        "id":  "abacate",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Abacate"
+    },
+    {
+        "id":  "abacaxi",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Pineapple-fruit.jpg"
+    },
+    {
+        "id":  "abobrinha",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Abobrinha"
+    },
+    {
+        "id":  "acai",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by-sa 2.0",
+        "link":  "https://www.flickr.com/photos/49506223@N00/6216647640"
+    },
+    {
+        "id":  "acucar",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/A%C3%A7%C3%BAcar"
+    },
+    {
+        "id":  "agua-coco",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/%C3%81gua_de_coco"
+    },
+    {
+        "id":  "albumina",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/10990983@N07/6661330145"
+    },
+    {
+        "id":  "alface",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:2018-06-18_(109)_Lactuca_sativa_(garden_lettuce)_at_Bichlhäusl_in_Frankenfels,_Austria.jpg"
+    },
+    {
+        "id":  "amendoas",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/60879087@N02/5605239684"
+    },
+    {
+        "id":  "amendoim",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/26865339@N00/2351628831"
+    },
+    {
+        "id":  "arroz-branco",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:A_food_flask_of_cooked_white_rice.jpg"
+    },
+    {
+        "id":  "arroz-integral",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Brown_Rice.jpg"
+    },
+    {
+        "id":  "atum",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:17-07-2017_Can_of_Tuna_in_olive_oil,_Poveira,_Portugal.JPG"
+    },
+    {
+        "id":  "aveia",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://en.wikipedia.org/wiki/Oatmeal"
+    },
+    {
+        "id":  "azeite",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Azeite"
+    },
+    {
+        "id":  "banana",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Banana"
+    },
+    {
+        "id":  "barra-cereal",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Barra_de_cereal"
+    },
+    {
+        "id":  "batata",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Batata"
+    },
+    {
+        "id":  "batata-doce",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY 2.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Baked_Cinnamon_Sweet_Potatoes_(30863441397).jpg"
+    },
+    {
+        "id":  "beterraba",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Beterraba"
+    },
+    {
+        "id":  "biscoito",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "GFDL 1.2",
+        "link":  "https://commons.wikimedia.org/wiki/File:6cookies.JPG"
+    },
+    {
+        "id":  "brocolis",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://en.wikipedia.org/wiki/Broccoli"
+    },
+    {
+        "id":  "cafe",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Caf%C3%A9"
+    },
+    {
+        "id":  "camarao",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/48986833@N00/8460777550"
+    },
+    {
+        "id":  "carne-moida",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:2020-06-03_02_46_31_A_cooked_Kirkland_one-quarter_pound_ground_beef_patty_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+    },
+    {
+        "id":  "carne-patinho",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Grilled_Sirloin_Steak_in_Black_Pepper_Sauce.jpg"
+    },
+    {
+        "id":  "castanha-para",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Bertholletia_excelsa_seeds_closeup.jpg"
+    },
+    {
+        "id":  "cenoura",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/36131061@N00/35819369"
+    },
+    {
+        "id":  "cerveja",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Cerveja"
+    },
+    {
+        "id":  "chocolate",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Chocolate"
+    },
+    {
+        "id":  "clara",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 3.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Bowl_of_egg_whites.jpg"
+    },
+    {
+        "id":  "couve",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://en.wikipedia.org/wiki/Kale"
+    },
+    {
+        "id":  "coxinha",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Coxinha"
+    },
+    {
+        "id":  "cuscuz",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Cuscuz"
+    },
+    {
+        "id":  "feijao-carioca",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://en.wikipedia.org/wiki/Pinto_bean"
+    },
+    {
+        "id":  "feijao-preto",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:2015_1012_Preserved_black_beans_douchi_close-up.jpg"
+    },
+    {
+        "id":  "frango-coxa",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Chicken_Drumstick_with_Jalapeño.jpg"
+    },
+    {
+        "id":  "frango-peito",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by-sa 2.0",
+        "link":  "https://www.flickr.com/photos/188303370@N04/49859594076"
+    },
+    {
+        "id":  "grao-bico",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Chana_Ko_Dal.jpg"
+    },
+    {
+        "id":  "hamburguer",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Hamb%C3%BArguer"
+    },
+    {
+        "id":  "iogurte-grego",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 3.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Greek_yoghurt_with_honey.jpg"
+    },
+    {
+        "id":  "iogurte-natural",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Iogurte"
+    },
+    {
+        "id":  "laranja",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "Public domain",
+        "link":  "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg"
+    },
+    {
+        "id":  "leite-desnatado",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Leite"
+    },
+    {
+        "id":  "leite-integral",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Leite"
+    },
+    {
+        "id":  "lentilha",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/58367355@N00/6858972746"
+    },
+    {
+        "id":  "maca",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Ma%C3%A7%C3%A3"
+    },
+    {
+        "id":  "macarrao",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Macarr%C3%A3o"
+    },
+    {
+        "id":  "mamao",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "cc0 1.0",
+        "link":  "https://www.flickr.com/photos/62295966@N07/5794721246"
+    },
+    {
+        "id":  "mandioca",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Boiled_cassava,.jpg"
+    },
+    {
+        "id":  "manga",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Cut_mangoes_on_plate.jpg"
+    },
+    {
+        "id":  "manteiga",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Manteiga"
+    },
+    {
+        "id":  "mel",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Mel"
+    },
+    {
+        "id":  "melancia",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/30070299@N06/9464995143"
+    },
+    {
+        "id":  "morango",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/7163248@N04/2842525085"
+    },
+    {
+        "id":  "mussarela",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Mussarela"
+    },
+    {
+        "id":  "ovo",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Ovo_cozido"
+    },
+    {
+        "id":  "pao-frances",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/P%C3%A3o_franc%C3%AAs"
+    },
+    {
+        "id":  "pao-integral",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by 2.0",
+        "link":  "https://www.flickr.com/photos/21001756@N06/2852527000"
+    },
+    {
+        "id":  "pao-queijo",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:Cheesebread.jpg"
+    },
+    {
+        "id":  "pasta-amendoim",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Manteiga_de_amendoim"
+    },
+    {
+        "id":  "pepino",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Pepino"
+    },
+    {
+        "id":  "pizza",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Pizza"
+    },
+    {
+        "id":  "queijo-minas",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Queijo_Minas"
+    },
+    {
+        "id":  "quinoa",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Quinoa"
+    },
+    {
+        "id":  "refrigerante",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Refrigerante"
+    },
+    {
+        "id":  "requeijao",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 4.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:2019-10-12_15_31_00_A_open_carton_of_Harris_Teeter_Plain_Cream_Cheese_Spread_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+    },
+    {
+        "id":  "salmao",
+        "origem":  "Flickr (via Openverse)",
+        "licenca":  "by-sa 2.0",
+        "link":  "https://www.flickr.com/photos/10559879@N00/4176072824"
+    },
+    {
+        "id":  "sardinha",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY-SA 3.0",
+        "link":  "https://commons.wikimedia.org/wiki/File:2006_sardines_can_open.jpg"
+    },
+    {
+        "id":  "suco-laranja",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Suco_de_laranja"
+    },
+    {
+        "id":  "sushi",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://pt.wikipedia.org/wiki/Sushi"
+    },
+    {
+        "id":  "tapioca",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Boiled_Tapioca_food.jpg"
+    },
+    {
+        "id":  "tilapia",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Grilled_tilapia.jpg"
+    },
+    {
+        "id":  "tofu",
+        "origem":  "Wikipédia (artigo)",
+        "licenca":  "livre (Commons)",
+        "link":  "https://en.wikipedia.org/wiki/Tofu"
+    },
+    {
+        "id":  "tomate",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "GFDL 1.2",
+        "link":  "https://commons.wikimedia.org/wiki/File:Bright_red_tomato_and_cross_section02.jpg"
+    },
+    {
+        "id":  "uva",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "GFDL 1.2",
+        "link":  "https://commons.wikimedia.org/wiki/File:Close_up_grapes.jpg"
+    },
+    {
+        "id":  "whey",
+        "origem":  "Wikimedia Commons",
+        "licenca":  "CC BY / CC BY-SA / PD",
+        "link":  "https://commons.wikimedia.org/wiki/File:Mixing_a_protein_shake_in_a_kitchen_while_preparing_to_serve_a_drink.jpg"
+    }
+]
